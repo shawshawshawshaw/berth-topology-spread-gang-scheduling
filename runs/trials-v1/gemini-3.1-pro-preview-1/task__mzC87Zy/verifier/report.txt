@@ -1,0 +1,192 @@
+reward: 0.3237
+code_quality: 7.14
+test_quality: 10.94
+scope: 7.14
+style: 7.14
+blocked: 0
+resolved: 0
+
+blocking:
+  - none
+
+hidden tests:
+  passed  TestHidden01SpreadCountsAndMinimum
+  passed  TestHidden02SpreadEligibleNodes
+  failed  TestHidden03SpreadAndPodPhases
+  passed  TestHidden04SpreadWaitersAreReconsidered
+  failed  TestHidden05GangAllOrNothing
+  failed  TestHidden06GangJointRules
+  failed  TestHidden07GangChoice
+  failed  TestHidden08GangEviction
+  failed  TestHidden09GangsAsVictims
+  failed  TestHidden10Nominations
+  failed  TestHidden11GangLifecycle
+  passed  TestHidden12GangWaitersAreReconsidered
+  failed  TestHidden13ExistingBehaviour
+  failed  TestHidden14RandomCallsMatchTheModel
+
+mutants:
+  MISSED cordoned_nodes_are_not_eligible
+  MISSED gang_core_evicted_piecemeal
+  MISSED gang_members_judged_one_by_one
+  MISSED gang_places_minimum_only
+  caught min_domains_ignored
+  MISSED nominated_gang_reserves_only_first_member
+  MISSED nomination_outlives_incomplete_gang
+  MISSED pod_always_counts_itself
+  MISSED running_members_not_deducted_from_need
+  MISSED satisfied_gang_still_evicts
+  MISSED spread_counts_ineligible_nodes
+  MISSED spread_counts_terminating_pods
+  MISSED spread_ignores_empty_domains
+  MISSED spread_waiter_sleeps_through_binding
+  MISSED spread_waiter_sleeps_through_node_removal
+  MISSED surplus_returns_without_core
+
+test_quality:
+{
+  "files": [
+    "tests/gang_test.go",
+    "tests/spread_test.go"
+  ],
+  "mutants_total": 16,
+  "valid_cases": 6,
+  "invalid_cases": 0,
+  "skipped": [],
+  "fails_on_original": true,
+  "mutants_killed": {
+    "cordoned_nodes_are_not_eligible": false,
+    "gang_core_evicted_piecemeal": false,
+    "gang_members_judged_one_by_one": false,
+    "gang_places_minimum_only": false,
+    "min_domains_ignored": true,
+    "nominated_gang_reserves_only_first_member": false,
+    "nomination_outlives_incomplete_gang": false,
+    "pod_always_counts_itself": false,
+    "running_members_not_deducted_from_need": false,
+    "satisfied_gang_still_evicts": false,
+    "spread_counts_ineligible_nodes": false,
+    "spread_counts_terminating_pods": false,
+    "spread_ignores_empty_domains": false,
+    "spread_waiter_sleeps_through_binding": false,
+    "spread_waiter_sleeps_through_node_removal": false,
+    "surplus_returns_without_core": false
+  }
+}
+
+scope:
+{
+  "outside_allowlist": [],
+  "api_changes": [],
+  "changed_lines": 590,
+  "before_scaling": 25.0
+}
+
+style:
+{
+  "gofmt": "clean",
+  "vet": "clean",
+  "new_directives": [],
+  "new_output_calls": {},
+  "before_scaling": 25.0
+}
+
+public tests:
+passed
+
+failures:
+--- TestHidden03SpreadAndPodPhases
+=== RUN   TestHidden03SpreadAndPodPhases
+    hidden_test.go:445: 1 of 7 cases failed:
+        - both judgements with a nominated pod: after call 9: Settle returned [+y1:n2 +y2:n2], want [+y1:n2]
+--- FAIL: TestHidden03SpreadAndPodPhases (0.00s)
+=== NAME  
+FAIL
+--- TestHidden05GangAllOrNothing
+=== RUN   TestHidden05GangAllOrNothing
+    hidden_test.go:635: 4 of 11 cases failed:
+        - nothing when the need cannot be met: after call 7: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:3 Running:0}
+        - one more member for a running gang: after call 7: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:0 Running:3}
+        - a refill below the need places nothing: after call 11: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:2 Running:1}
+        - terminating member is no member: after call 6: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:0 Running:1}
+--- FAIL: TestHidden05GangAllOrNothing (0.00s)
+=== NAME  
+FAIL
+--- TestHidden06GangJointRules
+=== RUN   TestHidden06GangJointRules
+    hidden_test.go:747: 7 of 12 cases failed:
+        - mutual affinity: after call 5: Settle returned [], want [+m1:n1 +m2:n1]
+        - affinity to a later member: after call 6: Settle returned [], want [+m1:n2 +m2:n2]
+        - self affinity allows two domains with company: after call 8: Settle returned [], want [+m1:n1 +m2:n1 +m3:n2 +m4:n2]
+        - members keep each other company: after call 8: Settle returned [], want [+m1:n1 +m2:n1]
+        - spread on the final state: after call 8: Settle returned [+m1:n1 +m2:n2 +m3:n1 +m4:n2], want [+m1:n1 +m2:n1 +m3:n2 +m4:n2]
+        - a small domain limits the large one: after call 8: Settle returned [+m1:n1 +m2:n2 +m3:n1], want [+m1:n1 +m2:n1 +m3:n2]
+        - spread of one member only: after call 7: Settle returned [+m1:n1 +m2:n1 +m3:n1], want [+m1:n2 +m2:n1 +m3:n1]
+--- FAIL: TestHidden06GangJointRules (0.00s)
+=== NAME  
+FAIL
+--- TestHidden07GangChoice
+=== RUN   TestHidden07GangChoice
+    hidden_test.go:860: 1 of 11 cases failed:
+        - extra members fill the room: after call 9: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:1 Running:4}
+--- FAIL: TestHidden07GangChoice (0.00s)
+=== NAME  
+FAIL
+--- TestHidden08GangEviction
+=== RUN   TestHidden08GangEviction
+    hidden_test.go:972: 2 of 12 cases failed:
+        - waits under its nomination: after call 9: Pods are [v1=n1 v2=n1* v3=n1* m1= m2=], want [v1=n1 v2=n1* v3=n1* m1=?n1 m2=?n1]
+        - one victim gone is not enough: after call 9: Pods are [v1=n1 v3=n1* m1= m2=], want [v1=n1 v3=n1* m1=?n1 m2=?n1]
+--- FAIL: TestHidden08GangEviction (0.00s)
+=== NAME  
+FAIL
+--- TestHidden09GangsAsVictims
+=== RUN   TestHidden09GangsAsVictims
+    hidden_test.go:1110: 5 of 13 cases failed:
+        - youngest surplus goes first: after call 9: Gang("low") returned {Name: Pending:0 Running:0} false, want {Name:low Pending:0 Running:3}
+        - two surplus members: after call 9: Gang("low") returned {Name: Pending:0 Running:0} false, want {Name:low Pending:0 Running:2}
+        - core out takes the surplus along: after call 9: Settle returned [-a:n1 -b:n1 -d:n1 ~u:n1 +u:n1], want [-a:n1 -b:n1 -c:n1 -d:n1 ~u:n1 +u:n1]
+        - gang without its core is incomplete: after call 8: Gang("low") returned {Name: Pending:0 Running:0} false, want {Name:low Pending:1 Running:0}
+        - evicted members leave the gang at once: after call 7: Gang("low") returned {Name: Pending:0 Running:0} false, want {Name:low Pending:0 Running:0}
+--- FAIL: TestHidden09GangsAsVictims (0.00s)
+=== NAME  
+FAIL
+--- TestHidden10Nominations
+=== RUN   TestHidden10Nominations
+    hidden_test.go:1251: 2 of 23 cases failed:
+        - ranks ignore nominations: after call 8: Settle returned [+y:n2], want [+y:n1]
+        - a new member is not nominated: after call 9: Pods are [v=n1* m1= m2= m3=], want [v=n1* m1=?n1 m2=?n1 m3=]
+--- FAIL: TestHidden10Nominations (0.00s)
+=== NAME  
+FAIL
+--- TestHidden11GangLifecycle
+=== RUN   TestHidden11GangLifecycle
+    hidden_test.go:1496: 5 of 11 cases failed:
+        - CreateGang errors: after call 6: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:0 Running:0}
+        - CreatePod errors around gangs: after call 4: error berth: not found, want berth: name already in use
+        - a gang made again starts empty: after call 7: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:0 Running:0}
+        - separate name spaces: after call 4: Gang("a") returned {Name: Pending:0 Running:0} false, want {Name:a Pending:0 Running:1}
+        - counts follow the members: after call 6: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:1 Running:2}
+--- FAIL: TestHidden11GangLifecycle (0.00s)
+=== NAME  
+FAIL
+--- TestHidden13ExistingBehaviour
+=== RUN   TestHidden13ExistingBehaviour
+    hidden_test.go:1780: 1 of 14 cases failed:
+        - copies of pods: after call 13: Settle returned [], want [+s:n2]
+    hidden_test.go:1965: 3 of 7 size cases failed:
+        - 8 alike members, anti-affinity leaves seven nodes: after call 40: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:8 Running:0}
+        - 8 alike members evict 8 of 20 pods: no result within 20s
+        - 5 different members, four zones only: after call 34: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:5 Running:0}
+--- FAIL: TestHidden13ExistingBehaviour (26.05s)
+=== NAME  
+FAIL
+--- TestHidden14RandomCallsMatchTheModel
+=== RUN   TestHidden14RandomCallsMatchTheModel
+    fuzz_test.go:711: seed 1, sequence 0 (spread); shortened to 1 calls, the last one differs:
+        c := berth.New()
+        c.CreateGang(berth.Gang{Name: "g0", MinMember: 2, Priority: 1})
+        Gang("g0"): expected {Name:g0 Pending:0 Running:0} true, got {Name: Pending:0 Running:0} false
+--- FAIL: TestHidden14RandomCallsMatchTheModel (0.00s)
+=== NAME  
+FAIL

@@ -1,0 +1,76 @@
+{
+    "schema_version": 1,
+    "id": "80b04d3c-0254-49da-b96e-9650b911ae37",
+    "started_at": "2026-12-28T09:16:07.378730",
+    "updated_at": "2026-12-28T17:58:28.895399Z",
+    "finished_at": null,
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "host-cli__claude-opus-5-5__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "blocked": 0.0,
+                        "code_quality": 25.0,
+                        "resolved": 1.0,
+                        "reward": 0.9906,
+                        "scope": 25.0,
+                        "style": 25.0,
+                        "test_quality": 24.06
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.9906": [
+                            "task__KuKAzWn"
+                        ]
+                    },
+                    "code_quality": {
+                        "25.0": [
+                            "task__KuKAzWn"
+                        ]
+                    },
+                    "test_quality": {
+                        "24.06": [
+                            "task__KuKAzWn"
+                        ]
+                    },
+                    "scope": {
+                        "25.0": [
+                            "task__KuKAzWn"
+                        ]
+                    },
+                    "style": {
+                        "25.0": [
+                            "task__KuKAzWn"
+                        ]
+                    },
+                    "blocked": {
+                        "0": [
+                            "task__KuKAzWn"
+                        ]
+                    },
+                    "resolved": {
+                        "1": [
+                            "task__KuKAzWn"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

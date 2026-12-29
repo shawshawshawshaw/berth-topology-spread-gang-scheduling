@@ -1,0 +1,11 @@
+# Every trial (run on V2) graded again offline with the frozen test.sh of V3 (harness/rescore.sh)
+# SAME = every number equals the reward.json written at the time of the trial
+SAME claude-opus-5-5-1 {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}
+SAME claude-opus-5-5-2 {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}
+SAME claude-opus-5-5-3 {"reward": 0.9906, "code_quality": 25.0, "test_quality": 24.06, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}
+SAME gemini-3.1-pro-preview-1 {"reward": 0.4094, "code_quality": 10.0, "test_quality": 10.94, "scope": 10.0, "style": 10.0, "blocked": 0, "resolved": 0}
+SAME gemini-3.1-pro-preview-2 {"reward": 0.38, "code_quality": 11.67, "test_quality": 10.0, "scope": 4.67, "style": 11.67, "blocked": 0, "resolved": 0}
+SAME gemini-3.1-pro-preview-3 {"reward": 0.2, "code_quality": 3.33, "test_quality": 10.0, "scope": 3.33, "style": 3.33, "blocked": 0, "resolved": 0}
+SAME gpt-5.6-sol-1 {"reward": 0.7656, "code_quality": 20.0, "test_quality": 16.56, "scope": 20.0, "style": 20.0, "blocked": 0, "resolved": 0}
+SAME gpt-5.6-sol-2 {"reward": 0.7156, "code_quality": 18.33, "test_quality": 16.56, "scope": 18.33, "style": 18.33, "blocked": 0, "resolved": 0}
+SAME gpt-5.6-sol-3 {"reward": 0.8438, "code_quality": 21.67, "test_quality": 19.38, "scope": 21.67, "style": 21.67, "blocked": 0, "resolved": 0}

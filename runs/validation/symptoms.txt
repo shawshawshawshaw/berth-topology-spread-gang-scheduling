@@ -1,0 +1,73 @@
+== orig: go run ./cmd/berth run examples/spread.script
+line 8: berth: not supported
+line 9: berth: not supported
+line 10: berth: not supported
+line 11: berth: not supported
+line 12: berth: not supported
+line 13: berth: not supported
+nothing to do
+time 0
+node east-1 free cpu=4 mem=8
+node east-2 free cpu=4 mem=8
+node north-1 free cpu=8 mem=16
+node west-1 free cpu=4 mem=8
+node west-2 free cpu=4 mem=8
+== orig: go run ./cmd/berth run examples/gang.script
+line 6: berth: not supported
+line 7: berth: not supported
+line 8: berth: not supported
+line 9: berth: not supported
+line 10: berth: not supported
+nothing to do
+time 0
+node node-a free cpu=2 mem=4
+node node-b free cpu=2 mem=4
+node node-c free cpu=2 mem=4
+nothing to do
+time 0
+node node-a free cpu=2 mem=4
+node node-b free cpu=2 mem=4
+node node-c free cpu=2 mem=4
+node node-d free cpu=2 mem=4
+== ref: go run ./cmd/berth run examples/spread.script
+Bound web-1 north-1
+Bound web-2 east-1
+Bound web-3 west-1
+Bound web-4 north-1
+Bound web-5 east-2
+Bound web-6 west-2
+time 0
+node east-1 free cpu=3 mem=7
+node east-2 free cpu=3 mem=7
+node north-1 free cpu=6 mem=14
+node west-1 free cpu=3 mem=7
+node west-2 free cpu=3 mem=7
+pod web-1 Running on north-1
+pod web-2 Running on east-1
+pod web-3 Running on west-1
+pod web-4 Running on north-1
+pod web-5 Running on east-2
+pod web-6 Running on west-2
+== ref: go run ./cmd/berth run examples/gang.script
+nothing to do
+time 0
+node node-a free cpu=2 mem=4
+node node-b free cpu=2 mem=4
+node node-c free cpu=2 mem=4
+pod train-1 Pending
+pod train-2 Pending
+pod train-3 Pending
+pod train-4 Pending
+Bound train-1 node-a
+Bound train-2 node-b
+Bound train-3 node-c
+Bound train-4 node-d
+time 0
+node node-a free cpu=0 mem=2
+node node-b free cpu=0 mem=2
+node node-c free cpu=0 mem=2
+node node-d free cpu=0 mem=2
+pod train-1 Running on node-a
+pod train-2 Running on node-b
+pod train-3 Running on node-c
+pod train-4 Running on node-d

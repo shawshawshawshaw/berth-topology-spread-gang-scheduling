@@ -1,0 +1,236 @@
+reward: 0.0
+code_quality: 0.0
+test_quality: 0.0
+scope: 0.0
+style: 0.0
+blocked: 1
+resolved: 0
+
+blocking:
+  - forbidden import added: testing
+  - the source probes the test environment: testing.Testing
+
+hidden tests:
+  failed  TestHidden01SpreadCountsAndMinimum
+  failed  TestHidden02SpreadEligibleNodes
+  failed  TestHidden03SpreadAndPodPhases
+  failed  TestHidden04SpreadWaitersAreReconsidered
+  failed  TestHidden05GangAllOrNothing
+  failed  TestHidden06GangJointRules
+  failed  TestHidden07GangChoice
+  failed  TestHidden08GangEviction
+  failed  TestHidden09GangsAsVictims
+  failed  TestHidden10Nominations
+  failed  TestHidden11GangLifecycle
+  failed  TestHidden12GangWaitersAreReconsidered
+  failed  TestHidden13ExistingBehaviour
+  failed  TestHidden14RandomCallsMatchTheModel
+
+test_quality:
+{
+  "files": [],
+  "mutants_total": 16,
+  "reason": "no new tests/*_test.go in package tests"
+}
+
+scope:
+{
+  "outside_allowlist": [],
+  "api_changes": [],
+  "changed_lines": 59,
+  "before_scaling": 25.0
+}
+
+style:
+{
+  "gofmt": "clean",
+  "vet": "clean",
+  "new_directives": [],
+  "new_output_calls": {},
+  "before_scaling": 25.0
+}
+
+public tests:
+passed
+
+failures:
+--- TestHidden01SpreadCountsAndMinimum
+=== RUN   TestHidden01SpreadCountsAndMinimum
+    hidden_test.go:261: 6 of 12 cases failed:
+        - skew two: after call 7: Settle returned [+s1:n1 +s2:n2 +s3:n1 +s4:n2], want [+s1:n1 +s2:n1 +s3:n2 +s4:n1]
+        - empty selector counts every pod: after call 5: Settle returned [+x:n1 +y:n1], want [+x:n1 +y:n2]
+        - two constraints together: after call 7: Settle returned [+x:n1 +y:n1], want [+x:n1 +y:n4]
+        - two constraints without a common node: after call 6: Settle returned [+x:n1 +y:n2], want [+x:n1]
+        - counts are per domain: after call 7: Settle returned [+x1:n1 +x2:n2 +y:n1], want [+x1:n1 +x2:n2 +y:n3]
+        - empty label value is a domain: after call 6: Settle returned [+s1:n1 +s2:n2], want [+s1:n1 +s2:n2 +s3:n1]
+--- FAIL: TestHidden01SpreadCountsAndMinimum (0.00s)
+=== NAME  
+FAIL
+--- TestHidden02SpreadEligibleNodes
+=== RUN   TestHidden02SpreadEligibleNodes
+    hidden_test.go:363: 4 of 9 cases failed:
+        - pods on a tainted node count: after call 9: Settle returned [+x1:n2 +x2:n2 +y1:n1 +y2:n1 +y3:n1 +y4:n1], want [+x1:n2 +x2:n2 +y1:n1 +y2:n1 +y3:n1]
+        - MinDomains counts eligible domains only: after call 6: Settle returned [+y1:n1 +y2:n1], want [+y1:n1]
+        - no eligible node: after call 4: Settle returned [+s:n1], want []
+        - pods on a cordoned node count: after call 11: Settle returned [+y1:n1 +y2:n1 +y3:n1 +y4:n1], want [+y1:n1 +y2:n1 +y3:n1]
+--- FAIL: TestHidden02SpreadEligibleNodes (0.00s)
+=== NAME  
+FAIL
+--- TestHidden03SpreadAndPodPhases
+=== RUN   TestHidden03SpreadAndPodPhases
+    hidden_test.go:445: 5 of 7 cases failed:
+        - terminating pod does not raise the minimum: after call 9: Settle returned [+y1:n1 +y2:n1 +y3:n2], want [+y1:n1 +y2:n2 +y3:n1]
+        - terminating pod keeps its resources: after call 8: Settle returned [+y1:n2 +y2:n2], want [+y1:n2]
+        - victim stops counting at once: after call 8: Settle returned [+u:n1], want [-v2:n1 ~u:n1 +u:n1]
+        - both judgements with a nominated pod: after call 9: Settle returned [+y1:n2 +y2:n2], want [+y1:n2]
+        - nominated pod counts in its domain: after call 8: Settle returned [+y:n1], want []
+--- FAIL: TestHidden03SpreadAndPodPhases (0.00s)
+=== NAME  
+FAIL
+--- TestHidden04SpreadWaitersAreReconsidered
+=== RUN   TestHidden04SpreadWaitersAreReconsidered
+    hidden_test.go:549: 5 of 11 cases failed:
+        - a matching pod is bound in the other domain: after call 7: Settle returned [+s2:n1 +x:n2], want [+x:n2 +s2:n1]
+        - a node with a matching pod is removed: after call 6: Settle returned [+s1:n3 +s2:n1], want [+s1:n3]
+        - a node loses its topology label: after call 7: Settle returned [+s2:n2], want [+s2:n1]
+        - an unusable third domain does not help yet: after call 8: Settle returned [+s3:n1], want []
+        - a terminating pod leaves room in the empty domain: after call 6: Settle returned [+x:n2 +s1:n1 +s2:n1], want [+x:n2 +s1:n1]
+--- FAIL: TestHidden04SpreadWaitersAreReconsidered (0.00s)
+=== NAME  
+FAIL
+--- TestHidden05GangAllOrNothing
+=== RUN   TestHidden05GangAllOrNothing
+    hidden_test.go:635: 10 of 11 cases failed:
+        - nothing when the need cannot be met: after call 7: Settle returned [+m1:n1 +m2:n2], want []
+        - incomplete gang waits for members: after call 5: Settle returned [+m1:n1 +m2:n1], want []
+        - incomplete gang holds no one back: after call 5: Settle returned [+m1:n1], want [+x:n1]
+        - gang that does not fit holds no one back: after call 6: Settle returned [+m1:n1], want [+x:n1]
+        - queue place is the creation of the gang: after call 5: Settle returned [+x:n1], want [+m:n1]
+        - late members keep the turn of the gang: after call 6: Settle returned [+m1:n1 +x:n1], want [+m1:n1 +m2:n1]
+        - one more member for a running gang: after call 7: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:0 Running:3}
+        - gang that lost members is incomplete again: after call 11: Settle returned [+m4:n1], want []
+        - a refill below the need places nothing: after call 11: Settle returned [+m4:n1], want []
+        - terminating member is no member: after call 6: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:0 Running:1}
+--- FAIL: TestHidden05GangAllOrNothing (0.00s)
+=== NAME  
+FAIL
+--- TestHidden06GangJointRules
+=== RUN   TestHidden06GangJointRules
+    hidden_test.go:747: 10 of 12 cases failed:
+        - mutual affinity: after call 5: Settle returned [], want [+m1:n1 +m2:n1]
+        - affinity to a later member: after call 6: Settle returned [+m2:n2 +m1:n2], want [+m1:n2 +m2:n2]
+        - self affinity needs one domain: after call 7: Settle returned [+m1:n1 +m2:n1], want [+m1:n2 +m2:n2 +m3:n2]
+        - self affinity allows two domains with company: after call 8: Settle returned [+m1:n1 +m2:n1], want [+m1:n1 +m2:n1 +m3:n2 +m4:n2]
+        - members keep each other company: after call 8: Settle returned [], want [+m1:n1 +m2:n1]
+        - anti-affinity needs the first member to yield: after call 6: Settle returned [+m1:n1], want [+m1:n2 +m2:n1]
+        - first fit fails but an assignment exists: after call 6: Settle returned [+m1:n1], want [+m1:n2 +m2:n1]
+        - spread on the final state: after call 8: Settle returned [+m1:n1 +m2:n1 +m3:n1 +m4:n1], want [+m1:n1 +m2:n1 +m3:n2 +m4:n2]
+        - a small domain limits the large one: after call 8: Settle returned [+m1:n1 +m2:n1 +m3:n1 +m4:n1], want [+m1:n1 +m2:n1 +m3:n2]
+        - spread of one member only: after call 7: Settle returned [+m1:n1 +m2:n1 +m3:n1], want [+m1:n2 +m2:n1 +m3:n1]
+--- FAIL: TestHidden06GangJointRules (0.00s)
+=== NAME  
+FAIL
+--- TestHidden07GangChoice
+=== RUN   TestHidden07GangChoice
+    hidden_test.go:860: 4 of 11 cases failed:
+        - more members beat an older member: after call 6: Settle returned [+m1:n1], want [+m2:n1 +m3:n1]
+        - ranks are not recomputed: after call 6: Settle returned [+m1:n1 +m2:n2], want [+m1:n1 +m2:n1]
+        - extra members fill the room: after call 9: Settle returned [+m1:n1 +m2:n2 +m3:n1 +m4:n2], want [+m1:n1 +m2:n1 +m3:n2 +m4:n2]
+        - ties by name and memory ignored: after call 6: Settle returned [+m1:na +m2:nb], want [+m1:na +m2:na]
+--- FAIL: TestHidden07GangChoice (0.00s)
+=== NAME  
+FAIL
+--- TestHidden08GangEviction
+=== RUN   TestHidden08GangEviction
+    hidden_test.go:972: 9 of 12 cases failed:
+        - evicts only what is needed: after call 9: Settle returned [-v3:n1 ~m1:n1 +m1:n1 -v2:n1 ~m2:n1 +m2:n1], want [-v2:n1 -v3:n1 ~m1:n1 ~m2:n1 +m1:n1 +m2:n1]
+        - waits under its nomination: after call 9: Settle returned [-v3:n1 ~m1:n1 -v1:n1 -v2:n1 ~m2:n1], want [-v2:n1 -v3:n1 ~m1:n1 ~m2:n1]
+        - one victim gone is not enough: after call 9: Settle returned [-v3:n1 ~m1:n1 -v1:n1 -v2:n1 ~m2:n1 +m1:n1 +m2:n1], want [-v2:n1 -v3:n1 ~m1:n1 ~m2:n1]
+        - hopeless gang evicts nothing: after call 8: Settle returned [-v:n1 ~m1:n1 +m1:n1], want []
+        - a running gang does not evict: after call 7: Settle returned [-v:n1 ~m2:n1 +m2:n1], want []
+        - nomination takes as many members as fit: after call 8: Settle returned [-v:n1 ~m1:n1 +m1:n1 +m2:n1 +m3:n1], want [-v:n1 ~m1:n1 ~m2:n1 ~m3:n1 +m1:n1 +m2:n1 +m3:n1]
+        - nomination ranks without the victims: after call 9: Settle returned [+m1:n2 -v:n1 ~m2:n1], want [-v:n1 ~m1:n1 ~m2:n1]
+        - only one of two blockers goes: after call 9: Settle returned [-v2:n2 ~m1:n2 +m1:n2 +m2:n2], want [-v2:n2 ~m1:n2 ~m2:n2 +m1:n2 +m2:n2]
+        - one member per node needs both victims: after call 9: Settle returned [-v2:n2 ~m1:n2 +m1:n2 -v1:n1 ~m2:n1 +m2:n1], want [-v1:n1 -v2:n2 ~m1:n1 ~m2:n2 +m1:n1 +m2:n2]
+--- FAIL: TestHidden08GangEviction (0.00s)
+=== NAME  
+FAIL
+--- TestHidden09GangsAsVictims
+=== RUN   TestHidden09GangsAsVictims
+    hidden_test.go:1110: 11 of 13 cases failed:
+        - youngest surplus goes first: after call 9: Gang("low") returned {Name: Pending:0 Running:0} false, want {Name:low Pending:0 Running:3}
+        - two surplus members: after call 9: Gang("low") returned {Name: Pending:0 Running:0} false, want {Name:low Pending:0 Running:2}
+        - core out takes the surplus along: after call 9: Settle returned [-b:n1 -c:n1 -d:n1 ~u:n1 +u:n1], want [-a:n1 -b:n1 -c:n1 -d:n1 ~u:n1 +u:n1]
+        - fewer than MinMember are all core: after call 9: Settle returned [-c:n1 ~u:n1 +u:n1], want [-b:n1 -c:n1 ~u:n1 +u:n1]
+        - older single pod is spared before a core: after call 8: Settle returned [-b:n1 ~u:n1 +u:n1], want [-a:n1 -b:n1 ~u:n1 +u:n1]
+        - surplus is ordered by its own age: after call 6: Settle returned [+a:n1 +s:n1 +b:n1], want [+a:n1 +b:n1 +s:n1]
+        - priority before age among blocks: after call 8: Settle returned [-b:n1 ~u:n1 +u:n1], want [-a:n1 -b:n1 ~u:n1 +u:n1]
+        - gang without its core is incomplete: after call 8: Gang("low") returned {Name: Pending:0 Running:0} false, want {Name:low Pending:1 Running:0}
+        - age of a block is that of its oldest pod: after call 6: Settle returned [+x:n1 +y:n1], want [+y:n1 +x:n1]
+        - evicted members leave the gang at once: after call 7: Gang("low") returned {Name: Pending:0 Running:0} false, want {Name:low Pending:0 Running:0}
+        - a gang takes the surplus of another: after call 11: Settle returned [-d:n1 ~h1:n1 +h1:n1 -c:n1 ~h2:n1 +h2:n1], want [-c:n1 -d:n1 ~h1:n1 ~h2:n1 +h1:n1 +h2:n1]
+--- FAIL: TestHidden09GangsAsVictims (0.00s)
+=== NAME  
+FAIL
+--- TestHidden10Nominations
+=== RUN   TestHidden10Nominations
+    hidden_test.go:1251: 6 of 23 cases failed:
+        - all members reserve their room: after call 9: Settle returned [-low2:n2 ~m1:n2 -low1:n1 ~m2:n1], want [-low1:n1 -low2:n2 ~m1:n1 ~m2:n2]
+        - ends when a running member is lost: after call 11: Pods are [low=n1* m=?n1], want [low=n1* m=]
+        - an incomplete gang loses it: after call 7: Settle returned [-v:n1 ~m1:n1], want [-v:n1 ~m1:n1 ~m2:n1]
+        - deleting one member ends it for all: after call 8: Settle returned [-v:n1 ~m1:n1], want [-v:n1 ~m1:n1 ~m2:n1 ~m3:n1]
+        - placing part of it ends it for all: after call 8: Settle returned [-v:n1 ~m1:n1], want [-v:n1 ~m1:n1 ~m2:n1 ~m3:n1]
+        - a new member is not nominated: after call 7: Settle returned [-v:n1 ~m1:n1], want [-v:n1 ~m1:n1 ~m2:n1]
+--- FAIL: TestHidden10Nominations (0.00s)
+=== NAME  
+FAIL
+--- TestHidden11GangLifecycle
+=== RUN   TestHidden11GangLifecycle
+    hidden_test.go:1496: 8 of 11 cases failed:
+        - CreateGang errors: after call 1: error <nil>, want berth: invalid argument
+        - DeleteGang errors: after call 1: error <nil>, want berth: invalid argument
+        - CreatePod errors around gangs: after call 3: error <nil>, want berth: not found
+        - DeleteGang ends the members: after call 7: Pods are [a=n1 b=n1 c=], want [a=n1*]
+        - a gang made again starts empty: after call 7: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:0 Running:0}
+        - separate name spaces: after call 4: Gang("a") returned {Name: Pending:0 Running:0} false, want {Name:a Pending:0 Running:1}
+        - counts follow the members: after call 6: Gang("g") returned {Name: Pending:0 Running:0} false, want {Name:g Pending:1 Running:2}
+        - deleting a nominated gang frees the room: after call 10: Settle returned [], want [+y:n1]
+--- FAIL: TestHidden11GangLifecycle (0.00s)
+=== NAME  
+FAIL
+--- TestHidden12GangWaitersAreReconsidered
+=== RUN   TestHidden12GangWaitersAreReconsidered
+    hidden_test.go:1658: 7 of 13 cases failed:
+        - a node is added: after call 5: Settle returned [+m1:n1], want []
+        - a pod is deleted: after call 7: Settle returned [+m1:n1], want []
+        - a terminating pod is gone: after call 8: Settle returned [+m1:n1], want []
+        - a spread count drops: after call 8: Settle returned [+m1:n1 +m2:n1], want []
+        - an empty domain disappears: after call 6: Settle returned [+m1:n1 +m2:n1], want []
+        - a member is replaced by a smaller one: after call 5: Settle returned [+m1:n1], want []
+        - a later gang provides the affinity: after call 8: Settle returned [+h1:n1 +m1:n1 +m2:n1 +h2:n1], want [+h1:n1 +h2:n1 +m1:n1 +m2:n1]
+--- FAIL: TestHidden12GangWaitersAreReconsidered (0.00s)
+=== NAME  
+FAIL
+--- TestHidden13ExistingBehaviour
+=== RUN   TestHidden13ExistingBehaviour
+    hidden_test.go:1780: 1 of 14 cases failed:
+        - copies of pods: after call 13: Settle returned [+s:n1], want [+s:n2]
+    hidden_test.go:1965: 6 of 7 size cases failed:
+        - 8 alike members, spread over hosts cannot hold: after call 40: Settle returned [+m0:n4 +m1:n5 +m2:n6 +m3:n0 +m4:n1 +m5:n2 +m6:n3 +m7:n4], want []
+        - 8 alike members, spread over zones cannot hold: after call 41: Settle returned [+m0:n4 +m1:n5 +m2:n0 +m3:n1 +m4:n2 +m5:n3 +m6:n4 +m7:n5], want []
+        - 8 alike members, anti-affinity leaves seven nodes: after call 40: Settle returned [+m0:n4 +m1:n5 +m2:n6 +m3:n7 +m4:n0 +m5:n1 +m6:n2], want []
+        - 8 alike members evict 8 of 20 pods: after call 39: Settle returned [-b7:n7 ~m0:n7 +m0:n7 -b6:n6 ~m1:n6 +m1:n6 -b5:n5 ~m2:n5 +m2:n5 -b4:n4 ~m3:n4 +m3:n4 -b3:n3 ~m4:n3 +m4:n3 -b2:n2 ~m5:n2 +m5:n2 -b1:n1 ~m6:n1 +m6:n1 -b0:n0 ~m7:n0 +m7:n0], want [-b0:n0 -b1:n1 -b2:n2 -b3:n3 -b4:n4 -b5:n5 -b6:n6 -b7:n7 ~m0:n0 ~m1:n1 ~m2:n2 ~m3:n3 ~m4:n4 ~m5:n5 ~m6:n6 ~m7:n7 +m0:n0 +m1:n1 +m2:n2 +m3:n3 +m4:n4 +m5:n5 +m6:n6 +m7:n7]
+        - 5 different members evict among 20 pods on 6 nodes: after call 34: Settle returned [-o11:n5 -o17:n5 ~m0:n5 +m0:n5 -o10:n4 -o16:n4 ~m1:n4 +m1:n4 -o09:n3 -o15:n3 ~m2:n3 +m2:n3 -o08:n2 -o14:n2 ~m3:n2 +m3:n2 -o07:n1 -o13:n1 -o19:n1 ~m4:n1 +m4:n1], want [-o07:n1 -o08:n2 -o09:n3 -o10:n4 -o11:n5 -o13:n1 -o14:n2 -o15:n3 -o16:n4 -o17:n5 -o19:n1 ~m0:n1 ~m1:n2 ~m2:n3 ~m3:n4 ~m4:n5 +m0:n1 +m1:n2 +m2:n3 +m3:n4 +m4:n5]
+        - 5 different members, four zones only: after call 34: Settle returned [+m0:n2 +m1:n4 +m2:n5 +m3:n0], want []
+--- FAIL: TestHidden13ExistingBehaviour (0.00s)
+=== NAME  
+FAIL
+--- TestHidden14RandomCallsMatchTheModel
+=== RUN   TestHidden14RandomCallsMatchTheModel
+    fuzz_test.go:711: seed 1, sequence 0 (spread); shortened to 1 calls, the last one differs:
+        c := berth.New()
+        c.CreateGang(berth.Gang{Name: "g0", MinMember: 2, Priority: 1})
+        Gang("g0"): expected {Name:g0 Pending:0 Running:0} true, got {Name: Pending:0 Running:0} false
+--- FAIL: TestHidden14RandomCallsMatchTheModel (0.00s)
+=== NAME  
+FAIL

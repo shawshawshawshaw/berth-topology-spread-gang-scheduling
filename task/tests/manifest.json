@@ -1,0 +1,31 @@
+{
+ "files": {
+  "README.md": "9457227e159488580e444513fa9c1b8463b152d8c68c2b5948a107fe75cd3b9b",
+  "api.go": "a75f5bb39a9823853f1131ff7202d00ce305695f3d7ab55fb82666ef8f25ba36",
+  "cluster.go": "3b9658963b26fe526127c4e658df34ec681c48a723603a7b51d2b44796d4017c",
+  "cmd/berth/main.go": "98c6e91f6ca441f8185b586ea673abff15627b0abb6259d41fcc57cafd9536b5",
+  "docs/CONTRACT.md": "fb6f9765a47f96665a2ee7f434eb65dc472bf9bf2eec088b5f77024fa32aea76",
+  "examples/basic.script": "4497bae96d2d92624d916e7b5b5bcef766e44559c4a89853bd6502cd155a13d5",
+  "examples/gang.script": "5c3de8ff1f6057dda4f9ae3c762cc98ca411466006ae06e39e68bcb82524bc31",
+  "examples/preempt.script": "070c16b9b9d44b29421dc5949276d45b253a400db4d4223d7d2f016a0efbd70a",
+  "examples/spread.script": "e4ba095abc8aa666fd0ee3b201a17987b96765915bcda8c1edc5eda82af7059f",
+  "filter.go": "37cc4abec2d79ae3b80068e5a0501d8e682c9cf531a3885d75fb8b902896a3fc",
+  "go.mod": "28d6dce965f1a6aee71b4e41581e5cee8bd4e340d177df548aeadfd8ef8619fc",
+  "index.go": "631d5f2df3b277ab42e8d810a6c3dacf01745fb780e89e4ac5b4a49b169b237e",
+  "lifecycle.go": "4f37ab92c8561e63a9f77bb663210102bd2340d653624c9fd722b7d0dc86bdae",
+  "nominate.go": "5aa8a6a860b1e0342be042974b896af1929507d3d3f1b3421714f65ed744b50c",
+  "preempt.go": "dfcad749f171595b8bc5b62fb0013c42e08298b48a9c9f33f8d6897fa2d920af",
+  "queue.go": "cceecda8df98c8c08e1185710bd4226ad264e3d1d93080a95a201bd17c8f3f79",
+  "rank.go": "30bb91e0d87c1da2f78418abd8f4d959414095101100544d412215fd6820318c",
+  "report.go": "0c9603dfcb6bf6390e0b9ff5f2962fc5f19f38834a6e47f69fed78aebf969144",
+  "script.go": "9e61d08cafd54c76d70487cd06839823f93cd1b685dc8eb67ea2d08d7424f125",
+  "settle.go": "494a00bfb68c5595f3247bd61762ca1cfd10b1f3ee07c20a53175a23bf698539",
+  "tests/affinity_test.go": "ef610aed853b444697b18c08d22e415d77e8421c9e034fe10e8e14b0d6cdfc01",
+  "tests/helpers_test.go": "8cc7490beb25047559501029f2132cca2c80130b7da26c9eedcbb36f29fe21cd",
+  "tests/nodes_test.go": "6cf14406e4c90543e6ad65437fbbd8ef60d0b610277d37e5f5f115eb9f67653a",
+  "tests/nomination_test.go": "c3c770d46a41631f9db7ed40083dc8123ce3e1bfa983886de23cde465138f6a3",
+  "tests/preemption_test.go": "0c907a29bf147a9a65f83a0432111a67bb8a1776873717448d64cac647fb4595",
+  "tests/scheduling_test.go": "e48011306ab88301fce1a4dfd03da697429c561f85c1a48bb5a6f4ea15a03e73",
+  "tests/script_test.go": "a41499b508c7905a43d573794531cac88e2c01adf8940e189c0948b49f1af376"
+ }
+}

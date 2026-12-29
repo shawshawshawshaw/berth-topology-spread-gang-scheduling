@@ -1,0 +1,120 @@
+{
+  "reward": 0.4094,
+  "code_quality": 10.0,
+  "test_quality": 10.9375,
+  "scope": 10.0,
+  "style": 10.0,
+  "blocked": 0,
+  "resolved": 0,
+  "blocked_reasons": [],
+  "hidden_passed": 6,
+  "notes": [],
+  "details": {
+    "hidden": {
+      "TestHidden01SpreadCountsAndMinimum": {
+        "state": "failed",
+        "detail": "=== RUN   TestHidden01SpreadCountsAndMinimum\n    hidden_test.go:261: 2 of 12 cases failed:\n        - node without the key is not eligible: after call 4: Settle returned [+s1:n1], want [+s1:n2]\n        - node without the key is no domain: after call 7: Settle returned [+s1:n0 +s2:n1 +s3:n2], want [+s1:n1 +s2:n2 +s3:n1]\n--- FAIL: TestHidden01SpreadCountsAndMinimum (0.00s)\n=== NAME  \nFAIL"
+      },
+      "TestHidden02SpreadEligibleNodes": {
+        "state": "failed",
+        "detail": "=== RUN   TestHidden02SpreadEligibleNodes\n    hidden_test.go:363: 1 of 9 cases failed:\n        - no eligible node: after call 4: Settle returned [+s:n1], want []\n--- FAIL: TestHidden02SpreadEligibleNodes (0.00s)\n=== NAME  \nFAIL"
+      },
+      "TestHidden03SpreadAndPodPhases": {
+        "state": "passed",
+        "detail": ""
+      },
+      "TestHidden04SpreadWaitersAreReconsidered": {
+        "state": "failed",
+        "detail": "=== RUN   TestHidden04SpreadWaitersAreReconsidered\n    hidden_test.go:549: 3 of 11 cases failed:\n        - a matching pod is bound in the other domain: after call 7: Settle returned [+x:n2], want [+x:n2 +s2:n1]\n        - a pod of the same domain starts terminating: after call 7: Settle returned [], want [+s2:n1]\n        - a node loses its topology label: after call 7: Settle returned [+s2:n2], want [+s2:n1]\n--- FAIL: TestHidden04SpreadWaitersAreReconsidered (0.00s)\n=== NAME  \nFAIL"
+      },
+      "TestHidden05GangAllOrNothing": {
+        "state": "passed",
+        "detail": ""
+      },
+      "TestHidden06GangJointRules": {
+        "state": "passed",
+        "detail": ""
+      },
+      "TestHidden07GangChoice": {
+        "state": "passed",
+        "detail": ""
+      },
+      "TestHidden08GangEviction": {
+        "state": "failed",
+        "detail": "=== RUN   TestHidden08GangEviction\n    hidden_test.go:972: 2 of 12 cases failed:\n        - waits under its nomination: after call 9: Pods are [v1=n1 v2=n1* v3=n1* m1= m2=], want [v1=n1 v2=n1* v3=n1* m1=?n1 m2=?n1]\n        - one victim gone is not enough: after call 9: Pods are [v1=n1 v3=n1* m1= m2=], want [v1=n1 v3=n1* m1=?n1 m2=?n1]\n--- FAIL: TestHidden08GangEviction (0.00s)\n=== NAME  \nFAIL"
+      },
+      "TestHidden09GangsAsVictims": {
+        "state": "passed",
+        "detail": ""
+      },
+      "TestHidden10Nominations": {
+        "state": "failed",
+        "detail": "=== RUN   TestHidden10Nominations\n    hidden_test.go:1251: 2 of 23 cases failed:\n        - all members reserve their room: after call 13: Settle returned [+m1:n1 +m2:n2], want [+m1:n1 +m2:n2 +z:n1]\n        - a new member is not nominated: after call 9: Pods are [v=n1* m1= m2= m3=], want [v=n1* m1=?n1 m2=?n1 m3=]\n--- FAIL: TestHidden10Nominations (0.00s)\n=== NAME  \nFAIL"
+      },
+      "TestHidden11GangLifecycle": {
+        "state": "failed",
+        "detail": "=== RUN   TestHidden11GangLifecycle\n    hidden_test.go:1496: 1 of 11 cases failed:\n        - CreatePod errors around gangs: after call 4: error berth: not found, want berth: name already in use\n--- FAIL: TestHidden11GangLifecycle (0.00s)\n=== NAME  \nFAIL"
+      },
+      "TestHidden12GangWaitersAreReconsidered": {
+        "state": "passed",
+        "detail": ""
+      },
+      "TestHidden13ExistingBehaviour": {
+        "state": "failed",
+        "detail": "=== RUN   TestHidden13ExistingBehaviour\n    hidden_test.go:1780: 1 of 14 cases failed:\n        - copies of pods: after call 13: Settle returned [+s:n1], want [+s:n2]\n--- FAIL: TestHidden13ExistingBehaviour (0.00s)\n=== NAME  \nFAIL"
+      },
+      "TestHidden14RandomCallsMatchTheModel": {
+        "state": "failed",
+        "detail": "=== RUN   TestHidden14RandomCallsMatchTheModel\n    fuzz_test.go:765: seed 1, sequence 0 (spread); shortened to 3 calls, the last one differs:\n        c := berth.New()\n        c.AddNode(berth.Node{Name: \"n4\", Labels: map[string]string{\"disk\":\"ssd\", \"zone\":\"c\"}, CPU: 4, Memory: 7}) // afterwards the caller overwrites the maps and slices it passed\n        c.CreatePod(berth.Pod{Name: \"p7\", Labels: map[string]string{\"app\":\"y\", \"tier\":\"1\"}, CPU: 2, Memory: 1, Priority: 1, Spread: []berth.Spread{berth.Spread{Selector:map[string]string{\"app\":\"y\"}, TopologyKey:\"host\", MaxSkew:1, MinDomains:0}}})\n        c.Settle()\n        events of Settle:\n          expected []\n          got      [{Bound p7 n4}]\n--- FAIL: TestHidden14RandomCallsMatchTheModel (0.00s)\n=== NAME  \nFAIL"
+      },
+      "TestHidden15Sizes": {
+        "state": "failed",
+        "detail": "08:n16 +a09:n16 +a10:n20 +a11:n20 +a12:n24 +a13:n24 +a14:n28 +a15:n28 +a16:n32 +a17:n32 +a18:n36 +a19:n36]\n        - hosts in zones: one small zone allows 19, not 20: after call 122: Settle returned [+m00:n00 +m01:n04 +m02:n08 +m03:n12 +m04:n16 +m05:n20 +m06:n24 +m07:n28 +m08:n32 +m09:n36 +m10:n01 +m11:n05 +m12:n09 +m13:n13 +m14:n17 +m15:n21 +m16:n25 +m17:n29 +m18:n33], want [+m00:n00 +m01:n01 +m02:n04 +m03:n05 +m04:n08 +m05:n09 +m06:n12 +m07:n13 +m08:n16 +m09:n17 +m10:n20 +m11:n21 +m12:n24 +m13:n25 +m14:n28 +m15:n29 +m16:n32 +m17:n33 +m18:n36]\n        - zones in regions with different selectors: 38 of 40: after call 130: Settle returned [], want [+m00:n00 +m01:n00 +m02:n00 +m03:n04 +m04:n04 +m05:n04 +m06:n08 +m07:n08 +m08:n08 +m09:n08 +m10:n12 +m11:n12 +m12:n12 +m13:n12 +m14:n16 +m15:n16 +m16:n16 +m17:n16 +m18:n20 +m19:n20 +m20:n20 +m21:n20 +m22:n24 +m23:n24 +m24:n24 +m25:n24 +m26:n28 +m27:n28 +m28:n28 +m29:n28 +m30:n32 +m31:n32 +m32:n32 +m33:n32 +m34:n36 +m35:n36 +m36:n36 +m37:n36]\n        - hosts in zones beside nominated pods: after call 134: Settle returned [+m00:n01 +m01:n03 +m02:n05 +m03:n07 +m04:n09 +m05:n11 +m06:n13 +m07:n15 +m08:n17 +m09:n19 +m10:n20 +m11:n22 +m12:n24 +m13:n26 +m14:n28 +m15:n30 +m16:n32 +m17:n34 +m18:n36 +m19:n38 +m20:n01 +m21:n03 +m22:n05 +m23:n07 +m24:n09 +m25:n11 +m26:n13 +m27:n15 +m28:n17 +m29:n19 +m30:n21 +m31:n23 +m32:n25 +m33:n27 +m34:n29 +m35:n31 +m36:n33 +m37:n35 +m38:n37 +m39:n39], want [+m00:n20 +m01:n21 +m02:n22 +m03:n23 +m04:n24 +m05:n25 +m06:n26 +m07:n27 +m08:n28 +m09:n29 +m10:n30 +m11:n31 +m12:n32 +m13:n33 +m14:n34 +m15:n35 +m16:n36 +m17:n37 +m18:n38 +m19:n39 +m20:n01 +m21:n01 +m22:n03 +m23:n03 +m24:n05 +m25:n05 +m26:n07 +m27:n07 +m28:n09 +m29:n09 +m30:n11 +m31:n11 +m32:n13 +m33:n13 +m34:n15 +m35:n15 +m36:n17 +m37:n17 +m38:n19 +m39:n19]\n        - hosts in zones: evict 30 of 80: no result within 20s\n        - two gangs lose ten surplus members each: no result within 20s\n--- FAIL: TestHidden15Sizes (87.74s)\n=== NAME  \nFAIL"
+      }
+    },
+    "test_quality": {
+      "files": [
+        "tests/gang_test.go",
+        "tests/spread_test.go"
+      ],
+      "mutants_total": 16,
+      "valid_cases": 6,
+      "invalid_cases": 0,
+      "skipped": [],
+      "fails_on_original": true,
+      "mutants_killed": {
+        "cordoned_nodes_are_not_eligible": false,
+        "gang_core_evicted_piecemeal": false,
+        "gang_members_judged_one_by_one": false,
+        "gang_places_minimum_only": false,
+        "min_domains_ignored": true,
+        "nominated_gang_reserves_only_first_member": false,
+        "nomination_outlives_incomplete_gang": false,
+        "pod_always_counts_itself": false,
+        "running_members_not_deducted_from_need": false,
+        "satisfied_gang_still_evicts": false,
+        "spread_counts_ineligible_nodes": false,
+        "spread_counts_terminating_pods": false,
+        "spread_ignores_empty_domains": false,
+        "spread_waiter_sleeps_through_binding": false,
+        "spread_waiter_sleeps_through_node_removal": false,
+        "surplus_returns_without_core": false
+      }
+    },
+    "scope": {
+      "outside_allowlist": [],
+      "api_changes": [],
+      "changed_lines": 868,
+      "before_scaling": 25.0
+    },
+    "style": {
+      "gofmt": "clean",
+      "vet": "clean",
+      "new_directives": [],
+      "new_output_calls": {},
+      "before_scaling": 25.0
+    },
+    "public_tests": "passed"
+  },
+  "seconds": 102.3
+}

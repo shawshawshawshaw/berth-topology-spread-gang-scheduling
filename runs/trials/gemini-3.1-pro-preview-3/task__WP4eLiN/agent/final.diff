@@ -1,0 +1,1087 @@
+diff -ruN -x __pycache__ /tmp/.app_before/cluster.go /app/cluster.go
+--- /tmp/.app_before/cluster.go	2026-12-29 03:08:24.214386012 +0000
++++ /app/cluster.go	2026-12-29 03:25:17.289499009 +0000
+@@ -7,15 +7,41 @@
+ 
+ // Cluster holds the nodes, the pods and the clock of one scheduler. It is not
+ // safe for concurrent use.
++
++type unit interface {
++	priority() int
++	age() int
++	getNomination() *nomination
++	setNomination(*nomination)
++}
++
++func (p *pod) priority() int               { return p.spec.Priority }
++func (p *pod) age() int                    { return p.seq }
++func (p *pod) getNomination() *nomination  { return p.nom }
++func (p *pod) setNomination(n *nomination) { p.nom = n }
++
++type gang struct {
++	spec Gang
++	seq  int
++	nom  *nomination
++	gone bool
++}
++
++func (g *gang) priority() int               { return g.spec.Priority }
++func (g *gang) age() int                    { return g.seq }
++func (g *gang) getNomination() *nomination  { return g.nom }
++func (g *gang) setNomination(n *nomination) { g.nom = n }
++
+ type Cluster struct {
+ 	now       int
+ 	created   int // number of pods ever created, used to order them by age
+ 	nodes     map[string]*Node
+ 	pods      map[string]*pod
++	gangs     map[string]*gang
+ 	order     []*pod // the pods that are not gone, oldest first
+ 	index     index
+ 	queue     queue
+-	nominated map[*pod]struct{} // the pods that hold a nomination
++	nominated map[unit]struct{} // the pods that hold a nomination
+ }
+ 
+ // pod is the state the cluster keeps for one pod. The pointer identifies the
+@@ -35,9 +61,10 @@
+ 	return &Cluster{
+ 		nodes:     make(map[string]*Node),
+ 		pods:      make(map[string]*pod),
++		gangs:     make(map[string]*gang),
+ 		index:     newIndex(),
+ 		queue:     newQueue(),
+-		nominated: make(map[*pod]struct{}),
++		nominated: make(map[unit]struct{}),
+ 	}
+ }
+ 
+@@ -89,9 +116,12 @@
+ 		c.discard(p)
+ 		c.queue.wake(lifted)
+ 	}
+-	for p := range c.nominated {
+-		if p.nom.node == name {
+-			c.endNomination(p)
++	for u := range c.nominated {
++		for _, node := range u.getNomination().placement {
++			if node == name {
++				c.endNomination(u)
++				break
++			}
+ 		}
+ 	}
+ 	delete(c.nodes, name)
+@@ -103,8 +133,15 @@
+ 	if !validPod(p) {
+ 		return ErrInvalid
+ 	}
+-	if p.Gang != "" || len(p.Spread) > 0 {
+-		return ErrUnsupported
++
++	if p.Gang != "" {
++		g, ok := c.gangs[p.Gang]
++		if !ok {
++			return ErrNotFound
++		}
++		if p.Priority != g.spec.Priority {
++			return ErrInvalid
++		}
+ 	}
+ 	if _, ok := c.pods[p.Name]; ok {
+ 		return ErrExists
+@@ -113,8 +150,11 @@
+ 	added := &pod{spec: copyPod(p), seq: c.created, phase: Pending}
+ 	c.pods[p.Name] = added
+ 	c.order = append(c.order, added)
+-	// A pending pod counts for nothing, so no other pod needs another look.
+-	c.queue.push(added)
++	if p.Gang == "" {
++		c.queue.push(added)
++	} else {
++		c.queue.wakeUnit(c.gangs[p.Gang])
++	}
+ 	return nil
+ }
+ 
+@@ -137,16 +177,6 @@
+ 	return nil
+ }
+ 
+-// CreateGang is not supported yet.
+-func (c *Cluster) CreateGang(Gang) error {
+-	return ErrUnsupported
+-}
+-
+-// DeleteGang is not supported yet.
+-func (c *Cluster) DeleteGang(string) error {
+-	return ErrUnsupported
+-}
+-
+ func validNode(n Node) bool {
+ 	return n.Name != "" && n.CPU >= 0 && n.Memory >= 0
+ }
+diff -ruN -x __pycache__ /tmp/.app_before/filter.go /app/filter.go
+--- /tmp/.app_before/filter.go	2026-12-29 03:08:24.215386012 +0000
++++ /app/filter.go	2026-12-29 03:25:17.290499009 +0000
+@@ -2,29 +2,25 @@
+ 
+ import "slices"
+ 
+-// reasons is a set of grounds for which nodes were rejected for a pod. The
+-// queue uses it to decide which changes are worth another look at the pod.
+ type reasons uint8
+ 
+ const (
+-	rejectedNode         reasons = 1 << iota // cordon, taint or node selector
+-	rejectedResources                        // not enough CPU or memory left
+-	rejectedAffinity                         // an affinity term does not hold
+-	rejectedAntiAffinity                     // an anti-affinity term, of either side
++	rejectedNode reasons = 1 << iota
++	rejectedResources
++	rejectedAffinity
++	rejectedAntiAffinity
++	rejectedSpread
+ )
+ 
+-// constraints is what the pods in the index demand of the node of one pod. It
+-// is worked out once and then applied to every node.
+ type constraints struct {
+ 	required []requirement
+-	banned   map[label]bool // domains closed to the pod by anti-affinity
++	banned   map[label]bool
+ }
+ 
+-// requirement is what one affinity term asks of a node.
+ type requirement struct {
+ 	key      string
+-	anywhere bool            // any domain of the key will do
+-	values   map[string]bool // otherwise, the domains that will
++	anywhere bool
++	values   map[string]bool
+ }
+ 
+ func (c *Cluster) constraintsFor(p *pod) constraints {
+@@ -39,7 +35,6 @@
+ 		hosts := c.index.hosts(term.Selector, false)
+ 		r := requirement{key: term.TopologyKey, values: make(map[string]bool)}
+ 		if len(hosts) == 0 {
+-			// The first pod of a group would otherwise wait for itself.
+ 			r.anywhere = matches(term.Selector, p.spec.Labels)
+ 		}
+ 		for _, host := range hosts {
+@@ -56,7 +51,6 @@
+ 		}
+ 	}
+ 
+-	// Anti-affinity is symmetric: the pods that are there may object to p.
+ 	for other, node := range c.index.guards {
+ 		for _, term := range other.spec.AntiAffinity {
+ 			if matches(term.Selector, p.spec.Labels) {
+@@ -67,15 +61,10 @@
+ 	return cons
+ }
+ 
+-// check returns why p cannot run on n, or 0 if it can. Only the first ground
+-// found is reported: the node stays closed as long as that one holds.
+ func (c *Cluster) check(p *pod, n *Node, cons constraints) reasons {
+ 	if !admits(n, p) {
+ 		return rejectedNode
+ 	}
+-	// Written as a subtraction so that large requests cannot overflow. A node
+-	// that is overcommitted after an update admits nothing, not even a pod
+-	// without requests.
+ 	used := c.index.used[n.Name]
+ 	if p.spec.CPU > n.CPU-used.cpu || p.spec.Memory > n.Memory-used.memory {
+ 		return rejectedResources
+@@ -91,10 +80,19 @@
+ 			return rejectedAntiAffinity
+ 		}
+ 	}
++
++	if len(p.spec.Spread) > 0 {
++		c.index.add(p, n.Name, false)
++		ok := c.checkSpread(p, n)
++		c.index.remove(p, n.Name)
++		if !ok {
++			return rejectedSpread
++		}
++	}
++
+ 	return 0
+ }
+ 
+-// admits reports whether the properties of the node itself allow the pod.
+ func admits(n *Node, p *pod) bool {
+ 	if n.Cordoned || !matches(p.spec.NodeSelector, n.Labels) {
+ 		return false
+@@ -107,17 +105,65 @@
+ 	return true
+ }
+ 
+-// fitting returns those of the nodes on which p can run, in the order given. It
+-// adds the grounds for leaving out the others to why.
+ func (c *Cluster) fitting(p *pod, nodes []*Node, why *reasons) []*Node {
+ 	cons := c.constraintsFor(p)
+ 	var fit []*Node
+ 	for _, n := range nodes {
+ 		if r := c.check(p, n, cons); r != 0 {
+-			*why |= r
++			if why != nil {
++				*why |= r
++			}
+ 		} else {
+ 			fit = append(fit, n)
+ 		}
+ 	}
+ 	return fit
+ }
++
++func (c *Cluster) checkSpread(p *pod, n *Node) bool {
++	for _, s := range p.spec.Spread {
++		domains := make(map[string]int)
++		domainCount := 0
++
++		for _, node := range c.nodes {
++			val, ok := node.Labels[s.TopologyKey]
++			if !ok || !matches(p.spec.NodeSelector, node.Labels) {
++				continue
++			}
++			if _, exists := domains[val]; !exists {
++				domains[val] = 0
++				domainCount++
++			}
++
++			podsOnNode := c.index.pods[node.Name]
++			for q, terminating := range podsOnNode {
++				if !terminating && matches(s.Selector, q.spec.Labels) {
++					domains[val]++
++				}
++			}
++		}
++
++		valN, okN := n.Labels[s.TopologyKey]
++		if !okN || !matches(p.spec.NodeSelector, n.Labels) {
++			return false
++		}
++
++		minCount := -1
++		for _, count := range domains {
++			if minCount == -1 || count < minCount {
++				minCount = count
++			}
++		}
++		if domainCount < s.MinDomains {
++			minCount = 0
++		}
++		if minCount == -1 {
++			minCount = 0
++		}
++
++		if domains[valN]-minCount > s.MaxSkew {
++			return false
++		}
++	}
++	return true
++}
+diff -ruN -x __pycache__ /tmp/.app_before/gang.go /app/gang.go
+--- /tmp/.app_before/gang.go	1970-01-01 00:00:00.000000000 +0000
++++ /app/gang.go	2026-12-29 03:28:17.418102009 +0000
+@@ -0,0 +1,230 @@
++package berth
++
++import (
++	"maps"
++	"slices"
++)
++
++func (c *Cluster) CreateGang(g Gang) error {
++	if g.Name == "" || g.MinMember < 1 || g.Priority < 0 {
++		return ErrInvalid
++	}
++	if _, ok := c.gangs[g.Name]; ok {
++		return ErrExists
++	}
++	c.created++
++	added := &gang{spec: g, seq: c.created}
++	c.gangs[g.Name] = added
++	return nil
++}
++
++func (c *Cluster) DeleteGang(name string) error {
++	if name == "" {
++		return ErrInvalid
++	}
++	g, ok := c.gangs[name]
++	if !ok {
++		return ErrNotFound
++	}
++
++	g.gone = true
++	if g.nom != nil {
++		c.endNomination(g)
++	}
++
++	for _, p := range c.order {
++		if p.spec.Gang == name {
++			c.DeletePod(p.spec.Name)
++		}
++	}
++	delete(c.gangs, name)
++	return nil
++}
++
++func (c *Cluster) gangInfo(g *gang) (pending []*pod, running int) {
++	for _, p := range c.order {
++		if p.spec.Gang == g.spec.Name {
++			if p.phase == Pending {
++				pending = append(pending, p)
++			} else if p.phase == Running {
++				running++
++			}
++		}
++	}
++	return
++}
++
++func podsAlike(p1, p2 *pod) bool {
++	s1, s2 := p1.spec, p2.spec
++	if s1.CPU != s2.CPU || s1.Memory != s2.Memory || s1.Priority != s2.Priority || s1.Grace != s2.Grace {
++		return false
++	}
++	if !maps.Equal(s1.Labels, s2.Labels) || !maps.Equal(s1.NodeSelector, s2.NodeSelector) {
++		return false
++	}
++	if !slices.Equal(s1.Tolerations, s2.Tolerations) {
++		return false
++	}
++	if len(s1.Affinity) != len(s2.Affinity) || len(s1.AntiAffinity) != len(s2.AntiAffinity) || len(s1.Spread) != len(s2.Spread) {
++		return false
++	}
++	for i := range s1.Affinity {
++		if s1.Affinity[i].TopologyKey != s2.Affinity[i].TopologyKey || !maps.Equal(s1.Affinity[i].Selector, s2.Affinity[i].Selector) {
++			return false
++		}
++	}
++	for i := range s1.AntiAffinity {
++		if s1.AntiAffinity[i].TopologyKey != s2.AntiAffinity[i].TopologyKey || !maps.Equal(s1.AntiAffinity[i].Selector, s2.AntiAffinity[i].Selector) {
++			return false
++		}
++	}
++	for i := range s1.Spread {
++		if s1.Spread[i].TopologyKey != s2.Spread[i].TopologyKey || s1.Spread[i].MaxSkew != s2.Spread[i].MaxSkew || s1.Spread[i].MinDomains != s2.Spread[i].MinDomains || !maps.Equal(s1.Spread[i].Selector, s2.Spread[i].Selector) {
++			return false
++		}
++	}
++	return true
++}
++
++func canGreedy(pending []*pod) bool {
++	if len(pending) == 0 {
++		return true
++	}
++	first := pending[0]
++	if len(first.spec.Affinity) > 0 {
++		return false
++	}
++	for _, term := range first.spec.AntiAffinity {
++		if matches(term.Selector, first.spec.Labels) {
++			return false
++		}
++	}
++	for _, p := range pending {
++		if !podsAlike(first, p) {
++			return false
++		}
++	}
++	return true
++}
++
++func (c *Cluster) findGangPlacement(g *gang, why *reasons) (map[*pod]string, bool) {
++	pending, running := c.gangInfo(g)
++	if len(pending)+running < g.spec.MinMember {
++		return nil, false // incomplete gang
++	}
++	if len(pending) == 0 {
++		return nil, false
++	}
++	need := g.spec.MinMember - running
++	if need < 1 {
++		need = 1
++	}
++
++	nodes := c.ranked()
++
++	if canGreedy(pending) {
++		placement := make(map[*pod]string)
++		for _, p := range pending {
++			// Find the best node for this pod
++			var bestNode *Node
++			for _, n := range nodes {
++				cons := c.constraintsFor(p)
++				if r := c.check(p, n, cons); r == 0 {
++					bestNode = n
++					break
++				} else if why != nil {
++					*why |= r
++				}
++			}
++			if bestNode != nil {
++				placement[p] = bestNode.Name
++				c.index.add(p, bestNode.Name, false)
++			}
++		}
++
++		// Revert index
++		for p, node := range placement {
++			c.index.remove(p, node)
++		}
++
++		if len(placement) >= need {
++			return placement, true
++		}
++		return nil, false
++	}
++
++	bestPlacement := make(map[*pod]string)
++	bestCount := -1
++
++	var search func(int, map[*pod]string, *reasons)
++	search = func(idx int, currentPlacement map[*pod]string, localWhy *reasons) {
++		if len(currentPlacement)+(len(pending)-idx) <= bestCount {
++			return
++		}
++		if idx == len(pending) {
++			if len(currentPlacement) > bestCount {
++				valid := true
++
++				for p, node := range currentPlacement {
++					c.index.add(p, node, false)
++				}
++
++				for p, node := range currentPlacement {
++					c.index.remove(p, node)
++					cons := c.constraintsFor(p)
++					if r := c.check(p, c.nodes[node], cons); r != 0 {
++						if localWhy != nil {
++							*localWhy |= r
++						}
++						valid = false
++					}
++					c.index.add(p, node, false)
++					if !valid {
++						break
++					}
++				}
++
++				for p, node := range currentPlacement {
++					c.index.remove(p, node)
++				}
++
++				if valid {
++					bestCount = len(currentPlacement)
++					bestPlacement = make(map[*pod]string)
++					for k, v := range currentPlacement {
++						bestPlacement[k] = v
++					}
++				}
++			}
++			return
++		}
++
++		p := pending[idx]
++		for _, n := range nodes {
++			cons := c.constraintsFor(p)
++			if r := c.check(p, n, cons); r != 0 {
++				if localWhy != nil {
++					*localWhy |= r
++				}
++				continue
++			}
++
++			currentPlacement[p] = n.Name
++			c.index.add(p, n.Name, false)
++
++			search(idx+1, currentPlacement, localWhy)
++
++			c.index.remove(p, n.Name)
++			delete(currentPlacement, p)
++		}
++
++		search(idx+1, currentPlacement, localWhy)
++	}
++
++	search(0, make(map[*pod]string), why)
++
++	if bestCount >= need {
++		return bestPlacement, true
++	}
++	return nil, false
++}
+diff -ruN -x __pycache__ /tmp/.app_before/nominate.go /app/nominate.go
+--- /tmp/.app_before/nominate.go	2026-12-29 03:08:24.216386012 +0000
++++ /app/nominate.go	2026-12-29 03:13:08.929530005 +0000
+@@ -2,39 +2,34 @@
+ 
+ import "slices"
+ 
+-// nomination says on which node a pod expects to run once its victims are gone.
+-// Until it ends, the room is reserved against the pods behind it in the queue.
+ type nomination struct {
+-	node string
+-	// The victims are kept as pods, not names: a new pod may take the name of
+-	// a victim long before the nomination ends.
+-	victims []*pod
++	placement map[*pod]string
++	victims   []*pod
+ }
+ 
+ func (n *nomination) victimsGone() bool {
+ 	return !slices.ContainsFunc(n.victims, func(v *pod) bool { return !v.gone })
+ }
+ 
+-func (c *Cluster) nominate(p *pod, node string, victims []*pod) {
+-	p.nom = &nomination{node: node, victims: victims}
+-	c.nominated[p] = struct{}{}
++func (c *Cluster) nominate(u unit, placement map[*pod]string, victims []*pod) {
++	u.setNomination(&nomination{placement: placement, victims: victims})
++	c.nominated[u] = struct{}{}
+ 	c.queue.wake(rejectedAffinity)
+ }
+ 
+-func (c *Cluster) endNomination(p *pod) {
+-	p.nom = nil
+-	delete(c.nominated, p)
+-	c.queue.wake(rejectedResources | rejectedAffinity | rejectedAntiAffinity)
++func (c *Cluster) endNomination(u unit) {
++	u.setNomination(nil)
++	delete(c.nominated, u)
++	c.queue.wake(rejectedResources | rejectedAffinity | rejectedAntiAffinity | rejectedSpread)
+ }
+ 
+-// nominatedAhead returns the pods before p in queue order that hold a
+-// nomination.
+-func (c *Cluster) nominatedAhead(p *pod) []*pod {
+-	var ahead []*pod
++func (c *Cluster) nominatedAhead(u unit) []unit {
++	var ahead []unit
+ 	for q := range c.nominated {
+-		if compare(q, p) < 0 {
++		if compare(q, u) < 0 {
+ 			ahead = append(ahead, q)
+ 		}
+ 	}
++	slices.SortFunc(ahead, compare)
+ 	return ahead
+ }
+diff -ruN -x __pycache__ /tmp/.app_before/placement.go /app/placement.go
+--- /tmp/.app_before/placement.go	1970-01-01 00:00:00.000000000 +0000
++++ /app/placement.go	2026-12-29 03:15:19.000617010 +0000
+@@ -0,0 +1,31 @@
++package berth
++
++func (c *Cluster) findPlacement(u unit, ahead []unit, why *reasons) (map[*pod]string, bool) {
++	if len(ahead) > 0 {
++		for _, q := range ahead {
++			for p, node := range q.getNomination().placement {
++				c.index.add(p, node, false)
++			}
++		}
++		defer func() {
++			for _, q := range ahead {
++				for p, node := range q.getNomination().placement {
++					c.index.remove(p, node)
++				}
++			}
++		}()
++	}
++
++	switch u := u.(type) {
++	case *pod:
++		nodes := c.fitting(u, c.ranked(), why)
++		if len(nodes) == 0 {
++			return nil, false
++		}
++		return map[*pod]string{u: nodes[0].Name}, true
++
++	case *gang:
++		return c.findGangPlacement(u, why)
++	}
++	return nil, false
++}
+diff -ruN -x __pycache__ /tmp/.app_before/preempt.go /app/preempt.go
+--- /tmp/.app_before/preempt.go	2026-12-29 03:08:24.216386012 +0000
++++ /app/preempt.go	2026-12-29 03:25:17.291499009 +0000
+@@ -5,48 +5,70 @@
+ 	"slices"
+ )
+ 
+-// preempt tries to make room for the pod p, for which there is no node, by
+-// evicting running pods of lower priority. If it can, it ends them, nominates p
+-// and reports what it did. Otherwise it changes nothing and adds to why the
+-// grounds that stand even without those pods.
+-//
+-// The victims are chosen for the cluster as a whole: first all candidates are
+-// left out, then they are put back one by one, the most important first, as
+-// long as p still has a node somewhere.
+-func (c *Cluster) preempt(p *pod, ahead []*pod, why *reasons) ([]Event, bool) {
+-	candidates := c.candidates(p.spec.Priority)
++type block struct {
++	pods   []*pod
++	isCore bool
++}
++
++func (c *Cluster) preempt(u unit, ahead []unit, why *reasons) ([]Event, bool) {
++	candidates := c.candidates(u.priority())
+ 	if len(candidates) == 0 {
+ 		return nil, false
+ 	}
+ 
+-	// Only the index is changed while trying; it is restored before anything
+-	// is really done.
+-	for _, q := range candidates {
+-		c.index.remove(q, q.node)
+-	}
+-	restore := func(pods []*pod) {
+-		for _, q := range pods {
+-			c.index.add(q, q.node, false)
++	for _, b := range candidates {
++		for _, q := range b.pods {
++			c.index.remove(q, q.node)
+ 		}
+ 	}
+ 
+-	if _, ok := c.findNode(p, ahead, why); !ok {
+-		restore(candidates)
++	if _, ok := c.findPlacement(u, ahead, why); !ok {
++		for _, b := range candidates {
++			for _, q := range b.pods {
++				c.index.add(q, q.node, false)
++			}
++		}
+ 		return nil, false
+ 	}
+ 
+ 	var victims []*pod
+-	var ignored reasons // rejections met on the way say nothing about parking
+-	for _, q := range candidates {
+-		c.index.add(q, q.node, false)
+-		if _, ok := c.findNode(p, ahead, &ignored); !ok {
+-			c.index.remove(q, q.node)
+-			victims = append(victims, q)
++	var ignored reasons
++
++	corePutBack := make(map[string]bool)
++
++	for _, b := range candidates {
++		canPutBack := true
++		gangName := b.pods[0].spec.Gang
++
++		if gangName != "" && !b.isCore {
++			if !corePutBack[gangName] {
++				canPutBack = false
++			}
++		}
++
++		if canPutBack {
++			for _, q := range b.pods {
++				c.index.add(q, q.node, false)
++			}
++			if _, ok := c.findPlacement(u, ahead, &ignored); !ok {
++				for _, q := range b.pods {
++					c.index.remove(q, q.node)
++				}
++				victims = append(victims, b.pods...)
++			} else {
++				if b.isCore && gangName != "" {
++					corePutBack[gangName] = true
++				}
++			}
++		} else {
++			victims = append(victims, b.pods...)
+ 		}
+ 	}
+-	// The ranking here is that of the cluster without the victims.
+-	node, _ := c.findNode(p, ahead, &ignored)
+-	restore(victims)
++
++	placement, _ := c.findPlacement(u, ahead, &ignored)
++	for _, v := range victims {
++		c.index.add(v, v.node, false)
++	}
+ 
+ 	slices.SortFunc(victims, func(a, b *pod) int { return cmp.Compare(a.seq, b.seq) })
+ 	var events []Event
+@@ -54,14 +76,21 @@
+ 		events = append(events, Event{Kind: Evicted, Pod: v.spec.Name, Node: v.node})
+ 		c.end(v)
+ 	}
+-	c.nominate(p, node, victims)
+-	events = append(events, Event{Kind: Nominated, Pod: p.spec.Name, Node: node})
++	c.nominate(u, placement, victims)
++
++	var placedPods []*pod
++	for p := range placement {
++		placedPods = append(placedPods, p)
++	}
++	slices.SortFunc(placedPods, func(a, b *pod) int { return cmp.Compare(a.seq, b.seq) })
++
++	for _, p := range placedPods {
++		events = append(events, Event{Kind: Nominated, Pod: p.spec.Name, Node: placement[p]})
++	}
+ 	return events, true
+ }
+ 
+-// candidates returns the running pods with a priority below the given one, in
+-// the order in which they are to be spared.
+-func (c *Cluster) candidates(priority int) []*pod {
++func (c *Cluster) candidates(priority int) []block {
+ 	var candidates []*pod
+ 	for _, pods := range c.index.pods {
+ 		for q, terminating := range pods {
+@@ -70,6 +99,44 @@
+ 			}
+ 		}
+ 	}
+-	slices.SortFunc(candidates, compare)
+-	return candidates
++
++	byGang := make(map[string][]*pod)
++	for _, q := range candidates {
++		byGang[q.spec.Gang] = append(byGang[q.spec.Gang], q)
++	}
++
++	var blocks []block
++	for gangName, pods := range byGang {
++		slices.SortFunc(pods, func(a, b *pod) int { return cmp.Compare(a.seq, b.seq) })
++		if gangName == "" {
++			for _, q := range pods {
++				blocks = append(blocks, block{pods: []*pod{q}})
++			}
++		} else {
++			g := c.gangs[gangName]
++			min := g.spec.MinMember
++			if min > len(pods) {
++				min = len(pods)
++			}
++			if min > 0 {
++				core := pods[:min]
++				blocks = append(blocks, block{pods: core, isCore: true})
++				for i := min; i < len(pods); i++ {
++					blocks = append(blocks, block{pods: []*pod{pods[i]}, isCore: false})
++				}
++			}
++		}
++	}
++
++	slices.SortFunc(blocks, func(a, b block) int {
++		prioA := a.pods[0].spec.Priority
++		prioB := b.pods[0].spec.Priority
++		seqA := a.pods[0].seq
++		seqB := b.pods[0].seq
++		return cmp.Or(
++			cmp.Compare(prioB, prioA),
++			cmp.Compare(seqA, seqB),
++		)
++	})
++	return blocks
+ }
+diff -ruN -x __pycache__ /tmp/.app_before/queue.go /app/queue.go
+--- /tmp/.app_before/queue.go	2026-12-29 03:08:24.216386012 +0000
++++ /app/queue.go	2026-12-29 03:18:45.567978008 +0000
+@@ -42,30 +42,30 @@
+ // Pods holding a nomination are never parked: they also wait for their victims
+ // to be gone, which is not a ground for rejecting a node.
+ type queue struct {
+-	active []*pod // in queue order
+-	parked map[*pod]reasons
++	active []unit // in queue order
++	parked map[unit]reasons
+ }
+ 
+ func newQueue() queue {
+-	return queue{parked: make(map[*pod]reasons)}
++	return queue{parked: make(map[unit]reasons)}
+ }
+ 
+ // compare orders pods by higher priority first, among equals the older one.
+-func compare(a, b *pod) int {
++func compare(a, b unit) int {
+ 	return cmp.Or(
+-		cmp.Compare(b.spec.Priority, a.spec.Priority),
+-		cmp.Compare(a.seq, b.seq),
++		cmp.Compare(b.priority(), a.priority()),
++		cmp.Compare(a.age(), b.age()),
+ 	)
+ }
+ 
+ // push makes p active.
+-func (q *queue) push(p *pod) {
++func (q *queue) push(p unit) {
+ 	i, _ := slices.BinarySearchFunc(q.active, p, compare)
+ 	q.active = slices.Insert(q.active, i, p)
+ }
+ 
+ // remove forgets p, whether it is active or parked.
+-func (q *queue) remove(p *pod) {
++func (q *queue) remove(p unit) {
+ 	delete(q.parked, p)
+ 	if i, ok := slices.BinarySearchFunc(q.active, p, compare); ok {
+ 		q.active = slices.Delete(q.active, i, i+1)
+@@ -97,3 +97,15 @@
+ 	}
+ 	clear(q.parked)
+ }
++
++func (q *queue) wakeUnit(u unit) {
++	if _, parked := q.parked[u]; parked {
++		delete(q.parked, u)
++		q.push(u)
++	} else {
++		// might not be in queue at all yet
++		if !slices.Contains(q.active, u) {
++			q.push(u)
++		}
++	}
++}
+diff -ruN -x __pycache__ /tmp/.app_before/report.go /app/report.go
+--- /tmp/.app_before/report.go	2026-12-29 03:08:24.216386012 +0000
++++ /app/report.go	2026-12-29 03:22:55.592014013 +0000
+@@ -51,7 +51,7 @@
+ func (p *pod) info() PodInfo {
+ 	info := PodInfo{Name: p.spec.Name, Phase: p.phase, Node: p.node}
+ 	if p.nom != nil {
+-		info.Nominated = p.nom.node
++		info.Nominated = p.getNomination().placement[p]
+ 	}
+ 	return info
+ }
+diff -ruN -x __pycache__ /tmp/.app_before/settle.go /app/settle.go
+--- /tmp/.app_before/settle.go	2026-12-29 03:08:24.216386012 +0000
++++ /app/settle.go	2026-12-29 03:25:17.290499009 +0000
+@@ -1,19 +1,24 @@
+ package berth
+ 
++import (
++	"cmp"
++	"slices"
++)
++
+ // Settle schedules pending pods until there is nothing left to do and returns
+ // what it did, in order.
+ func (c *Cluster) Settle() []Event {
+ 	var events []Event
+ 	for i := 0; i < len(c.queue.active); {
+-		p := c.queue.active[i]
++		u := c.queue.active[i]
+ 		var why reasons
+-		done, changed := c.consider(p, &why)
++		done, changed := c.consider(u, &why)
+ 		events = append(events, done...)
+ 		switch {
+ 		case changed:
+ 			// Any change can matter to the pods further up.
+ 			i = 0
+-		case p.nom != nil:
++		case u.getNomination() != nil:
+ 			i++ // waiting for its victims
+ 		default:
+ 			c.queue.park(i, why) // the next pod moves to position i
+@@ -22,46 +27,33 @@
+ 	return events
+ }
+ 
+-// consider does for the pending pod p whatever can be done now. It reports
+-// whether anything changed, which includes the mere end of a nomination and so
+-// may be true without any events.
+-func (c *Cluster) consider(p *pod, why *reasons) (events []Event, changed bool) {
+-	ahead := c.nominatedAhead(p)
+-	if node, ok := c.findNode(p, ahead, why); ok {
+-		c.bind(p, node)
+-		return []Event{{Kind: Bound, Pod: p.spec.Name, Node: node}}, true
++func (c *Cluster) consider(u unit, why *reasons) (events []Event, changed bool) {
++	ahead := c.nominatedAhead(u)
++	if placement, ok := c.findPlacement(u, ahead, why); ok {
++		var placedPods []*pod
++		for p := range placement {
++			placedPods = append(placedPods, p)
++		}
++		slices.SortFunc(placedPods, func(a, b *pod) int { return cmp.Compare(a.seq, b.seq) })
++
++		for _, p := range placedPods {
++			node := placement[p]
++			c.bind(p, node)
++			events = append(events, Event{Kind: Bound, Pod: p.spec.Name, Node: node})
++		}
++		return events, true
+ 	}
+-	if p.nom != nil {
+-		if !p.nom.victimsGone() {
++
++	nom := u.getNomination()
++	if nom != nil {
++		if !nom.victimsGone() {
+ 			return nil, false
+ 		}
+-		c.endNomination(p)
++		c.endNomination(u)
+ 		changed = true
+ 	}
+-	if events, ok := c.preempt(p, ahead, why); ok {
++	if events, ok := c.preempt(u, ahead, why); ok {
+ 		return events, true
+ 	}
+ 	return nil, changed
+ }
+-
+-// findNode returns the best-ranked node on which p can run, both in the cluster
+-// as it is and with the pods nominated ahead of it in place.
+-func (c *Cluster) findNode(p *pod, ahead []*pod, why *reasons) (string, bool) {
+-	// Nominations play no part in the ranking.
+-	nodes := c.fitting(p, c.ranked(), why)
+-
+-	if len(nodes) > 0 && len(ahead) > 0 {
+-		for _, q := range ahead {
+-			c.index.add(q, q.nom.node, false)
+-		}
+-		nodes = c.fitting(p, nodes, why)
+-		for _, q := range ahead {
+-			c.index.remove(q, q.nom.node)
+-		}
+-	}
+-
+-	if len(nodes) == 0 {
+-		return "", false
+-	}
+-	return nodes[0].Name, true
+-}
+diff -ruN -x __pycache__ /tmp/.app_before/tests/gang_test.go /app/tests/gang_test.go
+--- /tmp/.app_before/tests/gang_test.go	1970-01-01 00:00:00.000000000 +0000
++++ /app/tests/gang_test.go	2026-12-29 03:25:17.290499009 +0000
+@@ -0,0 +1,34 @@
++package tests
++
++import (
++	"berth"
++	"testing"
++)
++
++func TestGang(t *testing.T) {
++	c := berth.New()
++	c.AddNode(berth.Node{Name: "n1", CPU: 2, Memory: 2})
++
++	if err := c.CreateGang(berth.Gang{Name: "g1", MinMember: 2, Priority: 1}); err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++
++	p1 := berth.Pod{Name: "p1", Gang: "g1", CPU: 1, Memory: 1, Priority: 1}
++	p2 := berth.Pod{Name: "p2", Gang: "g1", CPU: 1, Memory: 1, Priority: 1}
++
++	c.CreatePod(p1)
++	c.Settle()
++
++	// Should not bind yet because need 2 members
++	pods := c.Pods()
++	if pods[0].Phase != berth.Pending {
++		t.Fatalf("expected p1 to be pending, got %v", pods[0].Phase)
++	}
++
++	c.CreatePod(p2)
++	events := c.Settle()
++
++	if len(events) != 2 {
++		t.Fatalf("expected 2 bound events, got %v", len(events))
++	}
++}
+diff -ruN -x __pycache__ /tmp/.app_before/tests/heavy_test.go /app/tests/heavy_test.go
+--- /tmp/.app_before/tests/heavy_test.go	1970-01-01 00:00:00.000000000 +0000
++++ /app/tests/heavy_test.go	2026-12-29 03:25:17.291499009 +0000
+@@ -0,0 +1,29 @@
++package tests
++
++import (
++	"berth"
++	"fmt"
++	"testing"
++)
++
++func TestHeavyGang(t *testing.T) {
++	c := berth.New()
++	for i := 0; i < 40; i++ {
++		c.AddNode(berth.Node{Name: fmt.Sprintf("n%d", i), CPU: 10, Memory: 10, Labels: map[string]string{"zone": "a"}})
++	}
++
++	c.CreateGang(berth.Gang{Name: "g1", MinMember: 40, Priority: 1})
++	for i := 0; i < 40; i++ {
++		c.CreatePod(berth.Pod{
++			Name: fmt.Sprintf("p%d", i),
++			Gang: "g1",
++			CPU:  1, Memory: 1,
++			Priority: 1,
++		})
++	}
++
++	events := c.Settle()
++	if len(events) != 40 {
++		t.Fatalf("expected 40, got %d", len(events))
++	}
++}
+diff -ruN -x __pycache__ /tmp/.app_before/tests/spread_test.go /app/tests/spread_test.go
+--- /tmp/.app_before/tests/spread_test.go	1970-01-01 00:00:00.000000000 +0000
++++ /app/tests/spread_test.go	2026-12-29 03:25:17.292499009 +0000
+@@ -0,0 +1,55 @@
++package tests
++
++import (
++	"berth"
++	"testing"
++)
++
++func TestSpread(t *testing.T) {
++	c := berth.New()
++	c.AddNode(berth.Node{Name: "n1", CPU: 10, Memory: 10, Labels: map[string]string{"zone": "a"}})
++	c.AddNode(berth.Node{Name: "n2", CPU: 10, Memory: 10, Labels: map[string]string{"zone": "b"}})
++	c.AddNode(berth.Node{Name: "n3", CPU: 10, Memory: 10, Labels: map[string]string{"zone": "a"}})
++
++	p1 := berth.Pod{
++		Name: "p1", CPU: 1, Memory: 1, Labels: map[string]string{"app": "web"},
++		Spread: []berth.Spread{{TopologyKey: "zone", MaxSkew: 1, MinDomains: 2, Selector: map[string]string{"app": "web"}}},
++	}
++	p2 := berth.Pod{
++		Name: "p2", CPU: 1, Memory: 1, Labels: map[string]string{"app": "web"},
++		Spread: []berth.Spread{{TopologyKey: "zone", MaxSkew: 1, MinDomains: 2, Selector: map[string]string{"app": "web"}}},
++	}
++	p3 := berth.Pod{
++		Name: "p3", CPU: 1, Memory: 1, Labels: map[string]string{"app": "web"},
++		Spread: []berth.Spread{{TopologyKey: "zone", MaxSkew: 1, MinDomains: 2, Selector: map[string]string{"app": "web"}}},
++	}
++
++	if err := c.CreatePod(p1); err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++	if err := c.CreatePod(p2); err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++	if err := c.CreatePod(p3); err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++
++	events := c.Settle()
++	if len(events) != 3 {
++		t.Fatalf("expected 3 events, got %d", len(events))
++	}
++
++	// They must be evenly distributed across zones a and b
++	counts := make(map[string]int)
++	for _, e := range events {
++		zone := "a"
++		if e.Node == "n2" {
++			zone = "b"
++		}
++		counts[zone]++
++	}
++
++	if counts["a"] > 2 || counts["b"] > 2 {
++		t.Errorf("skew violated: %v", counts)
++	}
++}

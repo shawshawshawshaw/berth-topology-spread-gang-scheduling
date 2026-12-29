@@ -1,0 +1,22 @@
+# hidden: failing hidden tests (01-13 directed, 14 random); own: failing new tests of the reference (of 42)
+reference: hidden=- | own=0 | public=ok | vet=ok gofmt=ok
+cordoned_nodes_are_not_eligible: hidden=02,03,04,12,13,14 | own=1 | public=ok | vet=ok gofmt=ok
+gang_core_evicted_piecemeal: hidden=09,14 | own=2 | public=ok | vet=ok gofmt=ok
+gang_members_judged_one_by_one: hidden=06,07,14 | own=4 | public=ok | vet=ok gofmt=ok
+gang_places_minimum_only: hidden=07,08,10,14 | own=3 | public=ok | vet=ok gofmt=ok
+min_domains_ignored: hidden=01,02,04,14 | own=2 | public=ok | vet=ok gofmt=ok
+nominated_gang_reserves_only_first_member: hidden=10,14 | own=1 | public=ok | vet=ok gofmt=ok
+nomination_outlives_incomplete_gang: hidden=10,14 | own=1 | public=ok | vet=ok gofmt=ok
+pod_always_counts_itself: hidden=01,14 | own=1 | public=ok | vet=ok gofmt=ok
+running_members_not_deducted_from_need: hidden=05,08,09,10,14 | own=3 | public=ok | vet=ok gofmt=ok
+satisfied_gang_still_evicts: hidden=08,14 | own=1 | public=ok | vet=ok gofmt=ok
+spread_counts_ineligible_nodes: hidden=02,14 | own=1 | public=ok | vet=ok gofmt=ok
+spread_counts_terminating_pods: hidden=03,04,12,14 | own=2 | public=ok | vet=ok gofmt=ok
+spread_ignores_empty_domains: hidden=01,02,03,04,06,12,13,14 | own=13 | public=ok | vet=ok gofmt=ok
+spread_waiter_sleeps_through_binding: hidden=04,14 | own=1 | public=ok | vet=ok gofmt=ok
+spread_waiter_sleeps_through_node_removal: hidden=04,14 | own=1 | public=ok | vet=ok gofmt=ok
+surplus_returns_without_core: hidden=09,14 | own=1 | public=ok | vet=ok gofmt=ok
+
+not noticed by any directed test: none
+not noticed by the random test: none
+not noticed by the reference's own tests: none

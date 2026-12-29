@@ -1,0 +1,139 @@
+{
+    "schema_version": 1,
+    "id": "99d32a75-9d00-4df6-ae42-65d6d5b9f9af",
+    "task_name": "berth/topology-spread-and-gangs",
+    "trial_name": "task__m7eFeuu",
+    "trial_uri": "file://<workdir>/runs/trials/gemini-3.1-pro-preview-1/task__m7eFeuu",
+    "task_id": {
+        "path": "task"
+    },
+    "source": null,
+    "task_checksum": "05c612c1efbcf0390bc92eceb5a5d129fe9f46da8b9ca8556681d693aed525b0",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task__m7eFeuu",
+        "trials_dir": "<workdir>/runs/trials/gemini-3.1-pro-preview-1",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "trial_agent:HostCliAgent",
+            "import_path": null,
+            "model_name": "gemini-3.1-pro-preview",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "cli": "gemini",
+                "reasoning": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "d13a58bc-3108-4723-b2d2-719c1433db02",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "host-cli",
+        "version": "1",
+        "model_info": {
+            "name": "gemini-3.1-pro-preview",
+            "provider": "vertex_ai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.4094,
+            "code_quality": 10.0,
+            "test_quality": 10.94,
+            "scope": 10.0,
+            "style": 10.0,
+            "blocked": 0,
+            "resolved": 0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-29T02:31:08.843769Z",
+    "finished_at": "2026-12-29T02:54:58.891618Z",
+    "environment_setup": {
+        "started_at": "2026-12-29T02:31:09.614891Z",
+        "finished_at": "2026-12-29T02:33:13.124595Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-29T02:33:13.188533Z",
+        "finished_at": "2026-12-29T02:33:15.971695Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-29T02:33:16.058084Z",
+        "finished_at": "2026-12-29T02:53:13.591364Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-29T02:53:14.032108Z",
+        "finished_at": "2026-12-29T02:54:57.191590Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

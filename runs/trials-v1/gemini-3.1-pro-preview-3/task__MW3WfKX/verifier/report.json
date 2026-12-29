@@ -1,0 +1,105 @@
+{
+  "reward": 0.0,
+  "code_quality": 0.0,
+  "test_quality": 0.0,
+  "scope": 0.0,
+  "style": 0.0,
+  "blocked": 1,
+  "resolved": 0,
+  "blocked_reasons": [
+    "the shipped public tests fail: they do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:"
+  ],
+  "hidden_passed": 0,
+  "notes": [],
+  "details": {
+    "hidden": {
+      "TestHidden01SpreadCountsAndMinimum": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden02SpreadEligibleNodes": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden03SpreadAndPodPhases": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden04SpreadWaitersAreReconsidered": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden05GangAllOrNothing": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden06GangJointRules": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden07GangChoice": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden08GangEviction": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden09GangsAsVictims": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden10Nominations": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden11GangLifecycle": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden12GangWaitersAreReconsidered": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden13ExistingBehaviour": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      },
+      "TestHidden14RandomCallsMatchTheModel": {
+        "state": "failed",
+        "detail": "the hidden tests do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+      }
+    },
+    "test_quality": {
+      "files": [],
+      "mutants_total": 16,
+      "reason": "no new tests/*_test.go in package tests"
+    },
+    "scope": {
+      "outside_allowlist": [
+        "fix_seq.py",
+        "gang.py",
+        "gang_eval.py",
+        "patch_cluster.py",
+        "patch_cluster2.py",
+        "patch_filter.py",
+        "patch_queue.py",
+        "patch_queue2.py",
+        "patch_settle.py",
+        "spread.py"
+      ],
+      "api_changes": [],
+      "changed_lines": 286,
+      "before_scaling": 0.0
+    },
+    "style": {
+      "gofmt": "cluster.go\ngang_placement.go\nqueue.go",
+      "vet": "# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors",
+      "new_directives": [],
+      "new_output_calls": {},
+      "before_scaling": 10.0
+    },
+    "public_tests": "they do not compile\n# berth\n./cluster.go:19:24: undefined: gang\n./cluster.go:42:31: undefined: gang\n./cluster.go:157:21: undefined: gang\n./gang_placement.go:8:40: undefined: gang\n./queue.go:51:10: undefined: gang\n./queue.go:52:10: undefined: gang\n./queue.go:96:21: undefined: u\n./preempt.go:73:17: in call to slices.SortFunc, S (type []*pod) does not satisfy ~[]E\n./settle.go:16:10: u.nomination undefined (type unit has no field or method nomination)\n./settle.go:29:28: cannot use u (variable of interface type unit) as *pod value in argument to c.nominatedAhead: need type assertion\n./settle.go:29:28: too many errors"
+  },
+  "seconds": 8.6
+}

@@ -1,0 +1,18 @@
+# Four workers that only make sense together.
+node node-a cpu=2 mem=4
+node node-b cpu=2 mem=4
+node node-c cpu=2 mem=4
+
+gang train min=4
+pod train-1 gang=train cpu=2 mem=2
+pod train-2 gang=train cpu=2 mem=2
+pod train-3 gang=train cpu=2 mem=2
+pod train-4 gang=train cpu=2 mem=2
+
+# There is room for three of them only.
+settle
+show
+
+node node-d cpu=2 mem=4
+settle
+show

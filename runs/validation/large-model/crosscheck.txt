@@ -1,0 +1,16 @@
+# Expectations of the large cases: solver.go (dynamic programme over the domains) against the exhaustive model, on random small instances
+   10302  2 constraints, 2 of them counting the members, with nominated pods
+    1951  6 nodes, 6 members
+   67281  all placed
+  199132  compared
+   39427  fewer domains than MinDomains
+  102699  no placement
+     868  not countable
+   29152  partial placement
+    7213  two counting, 2+ outer domains and more inner ones, placement found
+   79562  with nominated pods
+   33040  with nominated pods, placement found
+       0  differences
+--- PASS: TestCountAgainstExhaustive (32.50s)
+PASS
+ok  	berth	32.510s

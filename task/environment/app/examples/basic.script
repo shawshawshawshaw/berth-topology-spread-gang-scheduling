@@ -1,0 +1,15 @@
+# Two nodes, one of them reserved for database work.
+node node-a cpu=4 mem=8 label=host:a label=zone:east
+node node-b cpu=4 mem=8 label=host:b label=zone:west label=disk:ssd taint=database
+
+pod web-1 cpu=1 mem=1 label=app:web anti=host,app:web
+pod web-2 cpu=1 mem=1 label=app:web anti=host,app:web
+pod db-1 cpu=2 mem=4 label=app:db tolerate=database select=disk:ssd
+pod cache-1 cpu=1 mem=2 label=app:cache affinity=zone,app:web
+settle
+show
+
+# web-2 cannot share a host with web-1 and the other node is tainted.
+update node-b cpu=4 mem=8 label=host:b label=zone:west label=disk:ssd
+settle
+show

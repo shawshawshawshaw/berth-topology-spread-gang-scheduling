@@ -1,0 +1,100 @@
+reward: 1.0
+code_quality: 25.0
+test_quality: 25.0
+scope: 25.0
+style: 25.0
+blocked: 0
+resolved: 1
+
+blocking:
+  - none
+
+hidden tests:
+  passed  TestHidden01SpreadCountsAndMinimum
+  passed  TestHidden02SpreadEligibleNodes
+  passed  TestHidden03SpreadAndPodPhases
+  passed  TestHidden04SpreadWaitersAreReconsidered
+  passed  TestHidden05GangAllOrNothing
+  passed  TestHidden06GangJointRules
+  passed  TestHidden07GangChoice
+  passed  TestHidden08GangEviction
+  passed  TestHidden09GangsAsVictims
+  passed  TestHidden10Nominations
+  passed  TestHidden11GangLifecycle
+  passed  TestHidden12GangWaitersAreReconsidered
+  passed  TestHidden13ExistingBehaviour
+  passed  TestHidden14RandomCallsMatchTheModel
+  passed  TestHidden15Sizes
+
+mutants:
+  caught cordoned_nodes_are_not_eligible
+  caught gang_core_evicted_piecemeal
+  caught gang_members_judged_one_by_one
+  caught gang_places_minimum_only
+  caught min_domains_ignored
+  caught nominated_gang_reserves_only_first_member
+  caught nomination_outlives_incomplete_gang
+  caught pod_always_counts_itself
+  caught running_members_not_deducted_from_need
+  caught satisfied_gang_still_evicts
+  caught spread_counts_ineligible_nodes
+  caught spread_counts_terminating_pods
+  caught spread_ignores_empty_domains
+  caught spread_waiter_sleeps_through_binding
+  caught spread_waiter_sleeps_through_node_removal
+  caught surplus_returns_without_core
+
+test_quality:
+{
+  "files": [
+    "tests/gang_preemption_test.go",
+    "tests/gang_test.go",
+    "tests/sizes_test.go",
+    "tests/spread_test.go"
+  ],
+  "mutants_total": 16,
+  "valid_cases": 59,
+  "invalid_cases": 0,
+  "skipped": [],
+  "fails_on_original": true,
+  "mutants_killed": {
+    "cordoned_nodes_are_not_eligible": true,
+    "gang_core_evicted_piecemeal": true,
+    "gang_members_judged_one_by_one": true,
+    "gang_places_minimum_only": true,
+    "min_domains_ignored": true,
+    "nominated_gang_reserves_only_first_member": true,
+    "nomination_outlives_incomplete_gang": true,
+    "pod_always_counts_itself": true,
+    "running_members_not_deducted_from_need": true,
+    "satisfied_gang_still_evicts": true,
+    "spread_counts_ineligible_nodes": true,
+    "spread_counts_terminating_pods": true,
+    "spread_ignores_empty_domains": true,
+    "spread_waiter_sleeps_through_binding": true,
+    "spread_waiter_sleeps_through_node_removal": true,
+    "surplus_returns_without_core": true
+  }
+}
+
+scope:
+{
+  "outside_allowlist": [],
+  "api_changes": [],
+  "changed_lines": 1311,
+  "before_scaling": 25.0
+}
+
+style:
+{
+  "gofmt": "clean",
+  "vet": "clean",
+  "new_directives": [],
+  "new_output_calls": {},
+  "before_scaling": 25.0
+}
+
+public tests:
+passed
+
+failures:

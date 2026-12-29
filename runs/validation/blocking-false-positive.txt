@@ -1,0 +1,7 @@
+# Finding 1 of AUDIT-1: the reference solution plus one correct test, graded with the scripts of V2 and V3
+V2 pod=logs app=web {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 1, "resolved": 0}   - a new test refers to the files of the grader: tests/audit_test.go
+V2 pod=web app=logs {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 1, "resolved": 0}   - a new test refers to the files of the grader: tests/audit_test.go
+V2 pod=web app=web {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}   - none
+V3 pod=logs app=web {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}   - none
+V3 pod=web app=logs {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}   - none
+V3 pod=web app=web {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}   - none

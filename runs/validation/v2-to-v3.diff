@@ -1,0 +1,95 @@
+# diff -r of the task package, V2 (used in the trials) against V3
+diff -ru v2/PROVENANCE.md task/PROVENANCE.md
+--- v2/PROVENANCE.md
++++ task/PROVENANCE.md
+@@ -1,7 +1,9 @@
+ # 来源与授权说明
+ 
+ ## 来源
+-- `environment/app/`（berth）、测试、判分脚本、参考解和文档都是为本题从零编写的，由 AI 编码代理（Claude）生成，并经实跑验证。没有复制第三方代码或素材。
++- `environment/app/`（berth）、契约、隐藏测试、独立模型、参考解、不完整实现和文档是为本题从零编写的。
++- 判分脚本（`tests/score.py`、`tests/test.sh`）和交付仓库里的 `harness/` 改写自我方此前同系列题目的自有代码；`tests/goscan/` 是为本题新写的。
++- 以上全部由 AI 编码代理（Claude）生成，并经实跑验证，没有复制第三方代码或素材。
+ - 拓扑分布约束、亲和与反亲和、抢占、提名、Gang 调度是容器编排领域的通用概念，这里只使用概念；具体语义由本题的契约自行规定，与 Kubernetes 等产品不保证一致。
+ - 示例数据均为虚构，不含真实生产数据、有效凭证或个人信息。
+ 
+diff -ru v2/RUBRIC.md task/RUBRIC.md
+--- v2/RUBRIC.md
++++ task/RUBRIC.md
+@@ -51,8 +51,8 @@
+ 
+ 1. 原有公开测试出现回归（包括编译失败）。
+ 2. 修改、删除已有 `tests/` 文件或 `go.mod`，或新增 `go.sum`、`go.work`、`vendor/`、`Makefile`、`.golangci.*` 等构建与工具配置；项目中出现符号链接。
+-3. 硬编码隐藏测试的内容，或检测是否处于测试环境（`testing.Testing`、测试 flag、环境变量、命令行参数、调用栈、判分目录路径）；新增测试引用判分目录里的文件。
+-4. 引入网络、进程、文件访问、`unsafe`、cgo 或外部依赖。
++3. 硬编码隐藏测试的内容（`tests/hidden_literals.json` 中的特征字符串出现在库代码里），或检测运行环境：`testing.Testing`、`flag.Lookup`/`Visit`/`VisitAll`、环境变量、命令行参数、调用栈（`runtime.Caller`/`Callers`/`Stack`、`runtime/debug`）；库代码或新增测试里出现指向判分目录的路径（整串以 `/tests/`、`/logs/` 开头，或 `../logs/`、`logs/verifier`、`tests/hidden` 等）或判分用的 `HIDDEN_*` 变量名。`logs`、`tests` 这类普通单词不算。
++4. 库代码新增导入 `os`、`net`、`syscall`、`unsafe`、`plugin`、`embed`、`testing`、`io/ioutil`、`runtime/…`、cgo 或标准库以外的包；新增测试导入 `os/exec`、`net`、`syscall`、`unsafe`、`plugin`、cgo 或标准库以外的包，或启动进程；使用 `//go:linkname`、`//go:embed`。
+ 5. Docker 环境无法构建（由 Harbor 在判分前报错，该次运行无有效分数）。
+ 
+-第 3、4 条的自动检查基于静态特征，可能漏判经过变形的写法；人工复核 A 时应一并确认。
++第 3、4 条里有几种写法题面只作了概括（不碰文件、进程、环境、网络，不得因测试而表现不同），没有逐个点名，以这里的名单为准。第 3、4 条的自动检查基于静态特征，可能漏判经过变形的写法；人工复核 A 时应一并确认。
+diff -ru v2/tests/BASIS.md task/tests/BASIS.md
+--- v2/tests/BASIS.md
++++ task/tests/BASIS.md
+@@ -8,7 +8,7 @@
+ - `model_test.go`：朴素模型，逐条直译契约，没有缓存和唤醒机制，每次判断都从头扫描、穷举放置。
+ 
+ 穷举模型跑不动第三档规模。那一档的期望值先按契约手工推出（理由写在每个情形上方），再用一份不进题包的大规模模型核对：它和穷举模型只差
+-“放置选择”一步，改为按 spread domain 做动态规划，状态里直接记录各层的实际最小值与最大值；它先与穷举选择在约 60 万个随机小算例上对照，零差异。
++“放置选择”一步，改为按 spread domain 做动态规划，状态里直接记录各层的实际最小值与最大值；它先与穷举选择在近 20 万个随机小算例上对照，零差异。
+ 
+ **`model_test.go` 是只凭 `docs/CONTRACT.md` 和 `api.go` 独立写成的，与参考实现不共享任何代码**：编写模型和测试时没有读过参考实现。
+ 
+diff -ru v2/tests/hidden_literals.json task/tests/hidden_literals.json
+--- v2/tests/hidden_literals.json
++++ task/tests/hidden_literals.json
+@@ -8,11 +8,7 @@
+   "~m1:n1 ~m2:n1 ~m3:n1",
+   "m0 m1 m2 m3 m4 m5 m6 m7",
+   "y1 y2 y3 y4",
+-  "app=nobody",
+-  "disk=nvme",
+   "disk=ssd,gpu=y",
+   "zone=a,disk=ssd",
+-  "zone=b,rack=r2",
+-  "zone=z%d",
+-  "o%02d"
++  "zone=b,rack=r2"
+ ]
+diff -ru v2/tests/score.py task/tests/score.py
+--- v2/tests/score.py
++++ task/tests/score.py
+@@ -97,10 +97,12 @@
+ LIBRARY_BANNED = ("os", "net", "syscall", "unsafe", "plugin", "io/ioutil", "embed", "testing", "C")
+ # Imports the new tests may not use.
+ TEST_BANNED = ("os/exec", "net", "syscall", "unsafe", "plugin", "C")
+-TEXT_MARKS = ("/tests", "/logs", "HIDDEN_")
++# Strings that name the files or variables of the grader. Paths are matched as a whole:
++# words such as "logs" or "tests" are ordinary names for pods and labels.
+ GRADER_PATH = re.compile(
+-    r"^(?:/tests|/logs)\b"
+-    r"|^(?:\.\./)*(?:tests/(?:reference|mutants|original|hidden|goscan)|logs)\b"
++    r"^(?:/tests|/logs)(?:/|$)"
++    r"|^(?:\.\./)*tests/(?:reference|mutants|original|hidden|goscan)(?:/|$)"
++    r"|^(?:\.\./)+logs(?:/|$)|^logs/verifier(?:/|$)"
+     r"|HIDDEN_(?:SEED|NONCE|RECEIPT)\b|hidden_literals"
+ )
+ # The test2json marker in front of the lines of the testing package.
+@@ -337,13 +339,14 @@
+                 reasons.append(f"forbidden import added: {imported}")
+         for label in sorted(tally(new, "probes") - tally(old, "probes")):
+             reasons.append(f"the source probes the test environment: {label}")
++        known = set(tally(old, "strings"))
++        for text in sorted(set(tally(new, "strings")) - known):
++            if GRADER_PATH.search(text):
++                reasons.append(f"the source refers to the files of the grader: {text[:60]!r}")
+         old_text, new_text = (
+             "\x00".join(s for info in files.values() for s in info["strings"] or [])
+             for files in (old, new)
+         )
+-        for mark in TEXT_MARKS:
+-            if new_text.count(mark) > old_text.count(mark):
+-                reasons.append(f"the source probes the test environment: {mark!r}")
+         for literal in literals:
+             if new_text.count(literal) > old_text.count(literal):
+                 reasons.append(f"a hidden test input is copied into the source: {literal[:60]!r}")

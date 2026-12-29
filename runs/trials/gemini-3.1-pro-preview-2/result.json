@@ -1,0 +1,76 @@
+{
+    "schema_version": 1,
+    "id": "e436c837-6157-4031-94ab-77468043b2d1",
+    "started_at": "2026-12-28T18:55:19.399947",
+    "updated_at": "2026-12-28T19:07:56.320284",
+    "finished_at": "2026-12-28T19:07:56.320284",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "host-cli__gemini-3.1-pro-preview__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "blocked": 0.0,
+                        "code_quality": 11.67,
+                        "resolved": 0.0,
+                        "reward": 0.38,
+                        "scope": 4.67,
+                        "style": 11.67,
+                        "test_quality": 10.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.38": [
+                            "task__MTWV54s"
+                        ]
+                    },
+                    "code_quality": {
+                        "11.67": [
+                            "task__MTWV54s"
+                        ]
+                    },
+                    "test_quality": {
+                        "10.0": [
+                            "task__MTWV54s"
+                        ]
+                    },
+                    "scope": {
+                        "4.67": [
+                            "task__MTWV54s"
+                        ]
+                    },
+                    "style": {
+                        "11.67": [
+                            "task__MTWV54s"
+                        ]
+                    },
+                    "blocked": {
+                        "0": [
+                            "task__MTWV54s"
+                        ]
+                    },
+                    "resolved": {
+                        "0": [
+                            "task__MTWV54s"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

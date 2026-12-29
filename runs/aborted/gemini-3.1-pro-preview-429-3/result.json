@@ -1,0 +1,80 @@
+{
+    "schema_version": 1,
+    "id": "68ed2d39-a4d5-4df6-ba7d-4694f0878926",
+    "started_at": "2026-12-28T10:19:00.701848",
+    "updated_at": "2026-12-28T10:28:51.040168",
+    "finished_at": "2026-12-28T10:28:51.040168",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "host-cli__gemini-3.1-pro-preview__adhoc": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "blocked": 0.0,
+                        "code_quality": 0.0,
+                        "resolved": 0.0,
+                        "reward": 0.0,
+                        "scope": 0.0,
+                        "style": 0.0,
+                        "test_quality": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "task__UckVZtc"
+                        ]
+                    },
+                    "code_quality": {
+                        "0.0": [
+                            "task__UckVZtc"
+                        ]
+                    },
+                    "test_quality": {
+                        "0.0": [
+                            "task__UckVZtc"
+                        ]
+                    },
+                    "scope": {
+                        "0.0": [
+                            "task__UckVZtc"
+                        ]
+                    },
+                    "style": {
+                        "0.0": [
+                            "task__UckVZtc"
+                        ]
+                    },
+                    "blocked": {
+                        "0": [
+                            "task__UckVZtc"
+                        ]
+                    },
+                    "resolved": {
+                        "0": [
+                            "task__UckVZtc"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "RuntimeError": [
+                        "task__UckVZtc"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

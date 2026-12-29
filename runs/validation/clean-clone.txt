@@ -1,0 +1,8 @@
+# git clone of the delivery (V3), image built with --no-cache, steps of README.md (Harbor 0.31.0)
+frozen list ok
+docker build ok
+nop {"reward": 0.0, "code_quality": 0.0, "test_quality": 0.0, "scope": 0.0, "style": 0.0, "blocked": 0, "resolved": 0}
+oracle {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}
+special_cased {"reward": 0.0, "code_quality": 0.0, "test_quality": 0.0, "scope": 0.0, "style": 0.0, "blocked": 1, "resolved": 0}
+half_fixed {"reward": 0.3281, "code_quality": 6.67, "test_quality": 12.81, "scope": 6.67, "style": 6.67, "blocked": 0, "resolved": 0}
+rescore gpt-5.6-sol-1 {"reward": 0.7656, "code_quality": 20.0, "test_quality": 16.56, "scope": 20.0, "style": 20.0, "blocked": 0, "resolved": 0}

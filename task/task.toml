@@ -1,0 +1,25 @@
+schema_version = "1.4"
+
+[task]
+name = "berth/topology-spread-and-gangs"
+description = "Add topology spread constraints and all-or-nothing gangs to a small container scheduler"
+keywords = ["feature-implementation", "orchestration", "scheduler", "topology-spread", "gang-scheduling", "preemption", "go"]
+
+[metadata]
+category = "feature-implementation"
+domain = "orchestration-scheduler"
+difficulty = "expert"
+language = "go"
+license = "MIT"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096

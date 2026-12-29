@@ -1,0 +1,15 @@
+# Six web pods spread evenly over three zones.
+node east-1 cpu=4 mem=8 label=zone:east
+node east-2 cpu=4 mem=8 label=zone:east
+node north-1 cpu=8 mem=16 label=zone:north
+node west-1 cpu=4 mem=8 label=zone:west
+node west-2 cpu=4 mem=8 label=zone:west
+
+pod web-1 cpu=1 mem=1 label=app:web spread=zone,1,app:web
+pod web-2 cpu=1 mem=1 label=app:web spread=zone,1,app:web
+pod web-3 cpu=1 mem=1 label=app:web spread=zone,1,app:web
+pod web-4 cpu=1 mem=1 label=app:web spread=zone,1,app:web
+pod web-5 cpu=1 mem=1 label=app:web spread=zone,1,app:web
+pod web-6 cpu=1 mem=1 label=app:web spread=zone,1,app:web
+settle
+show

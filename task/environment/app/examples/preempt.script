@@ -1,0 +1,18 @@
+# An urgent pod takes the room of less important ones.
+node node-a cpu=4 mem=4 label=host:a
+node node-b cpu=4 mem=4 label=host:b
+
+pod batch-1 cpu=2 mem=1 prio=1 grace=2
+pod batch-2 cpu=2 mem=1 prio=1 grace=2
+pod batch-3 cpu=2 mem=1 prio=1 grace=2
+pod batch-4 cpu=2 mem=1 prio=1 grace=2
+settle
+
+pod urgent cpu=3 mem=1 prio=10
+settle
+show
+
+# The victims are gone when their grace period is over.
+advance 2
+settle
+show

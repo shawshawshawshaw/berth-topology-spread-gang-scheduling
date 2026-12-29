@@ -1,0 +1,13 @@
+# Reference solution against the independent model (hidden/model_test.go), TestHidden14, 9300 sequences per seed
+seed 101: --- PASS: TestHidden14RandomCallsMatchTheModel (12.46s)
+seed 102: --- PASS: TestHidden14RandomCallsMatchTheModel (12.84s)
+seed 103: --- PASS: TestHidden14RandomCallsMatchTheModel (12.74s)
+seed 104: --- PASS: TestHidden14RandomCallsMatchTheModel (8.87s)
+seed 105: --- PASS: TestHidden14RandomCallsMatchTheModel (9.32s)
+seed 106: --- PASS: TestHidden14RandomCallsMatchTheModel (8.60s)
+seed 107: --- PASS: TestHidden14RandomCallsMatchTheModel (9.34s)
+seed 108: --- PASS: TestHidden14RandomCallsMatchTheModel (8.97s)
+seed 109: --- PASS: TestHidden14RandomCallsMatchTheModel (9.26s)
+seed 110: --- PASS: TestHidden14RandomCallsMatchTheModel (8.94s)
+seed 111: --- PASS: TestHidden14RandomCallsMatchTheModel (9.62s)
+seed 112: --- PASS: TestHidden14RandomCallsMatchTheModel (8.97s)

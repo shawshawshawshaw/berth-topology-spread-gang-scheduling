@@ -1,0 +1,14 @@
+[
+  "+s1:n1 +s2:n2 +s3:n1 +s4:n2",
+  "+y1:n1 +y2:n1 +y3:n1",
+  "+m0:n4 +m1:n5 +m2:n6 +m3:n7",
+  "-o07:n1 -o08:n2 -o09:n3",
+  "-a:n1 -b:n1 -c:n1 -d:n1",
+  "-v2:n1 ~u:n1 +u:n1",
+  "~m1:n1 ~m2:n1 ~m3:n1",
+  "m0 m1 m2 m3 m4 m5 m6 m7",
+  "y1 y2 y3 y4",
+  "disk=ssd,gpu=y",
+  "zone=a,disk=ssd",
+  "zone=b,rack=r2"
+]

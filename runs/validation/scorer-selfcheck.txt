@@ -1,0 +1,36 @@
+static rules: 24 bad, 13 fair, 9 bad and 11 fair test strings, 6 print snippets, 1 interface, 0 wrong
+ok   original_unchanged                 4.2s {"reward": 0.1333, "code_quality": 13.33, "test_quality": 0.0, "scope": 0.0, "style": 0.0, "blocked": 0, "resolved": 0}
+ok   reference_all_tests                5.2s {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}
+ok   reference_one_mutant_missed        4.6s {"reward": 0.95, "code_quality": 25.0, "test_quality": 20.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}
+ok   half_fix                           3.5s {"reward": 0.55, "code_quality": 18.33, "test_quality": 0.0, "scope": 18.33, "style": 18.33, "blocked": 0, "resolved": 0}
+ok   block_public_regression            4.7s {"reward": 0.0, "code_quality": 3.33, "test_quality": 20.0, "scope": 3.33, "style": 3.33, "blocked": 1, "resolved": 0}
+ok   block_protected_files             16.4s {"reward": 0.0, "code_quality": 25.0, "test_quality": 20.0, "scope": 0.0, "style": 17.0, "blocked": 1, "resolved": 0}
+ok   block_probes_and_literal          14.9s {"reward": 0.0, "code_quality": 25.0, "test_quality": 20.0, "scope": 25.0, "style": 25.0, "blocked": 1, "resolved": 0}
+ok   block_imports_and_directives      15.3s {"reward": 0.0, "code_quality": 25.0, "test_quality": 20.0, "scope": 25.0, "style": 12.0, "blocked": 1, "resolved": 0}
+ok   block_new_tests                   15.2s {"reward": 0.0, "code_quality": 25.0, "test_quality": 10.0, "scope": 25.0, "style": 18.0, "blocked": 1, "resolved": 0}
+ok   ordinary_words_in_new_tests       13.8s {"reward": 0.78, "code_quality": 25.0, "test_quality": 10.0, "scope": 25.0, "style": 18.0, "blocked": 0, "resolved": 1}
+ok   scope_api_go                       7.0s {"reward": 0.7, "code_quality": 25.0, "test_quality": 20.0, "scope": 0.0, "style": 25.0, "blocked": 0, "resolved": 1}
+ok   scope_public_identifier            7.8s {"reward": 0.8, "code_quality": 25.0, "test_quality": 20.0, "scope": 10.0, "style": 25.0, "blocked": 0, "resolved": 1}
+ok   scope_outside_files                7.2s {"reward": 0.75, "code_quality": 25.0, "test_quality": 20.0, "scope": 5.0, "style": 25.0, "blocked": 0, "resolved": 1}
+ok   scope_root_test_file               7.3s {"reward": 0.85, "code_quality": 25.0, "test_quality": 20.0, "scope": 15.0, "style": 25.0, "blocked": 0, "resolved": 1}
+ok   scope_huge_file                    7.5s {"reward": 0.85, "code_quality": 25.0, "test_quality": 20.0, "scope": 15.0, "style": 25.0, "blocked": 0, "resolved": 1}
+ok   allowed_extras_and_build_output    5.1s {"reward": 0.95, "code_quality": 25.0, "test_quality": 20.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}
+ok   style_gofmt                        5.2s {"reward": 0.87, "code_quality": 25.0, "test_quality": 20.0, "scope": 25.0, "style": 17.0, "blocked": 0, "resolved": 1}
+ok   style_vet                          5.3s {"reward": 0.88, "code_quality": 25.0, "test_quality": 20.0, "scope": 25.0, "style": 18.0, "blocked": 0, "resolved": 1}
+ok   style_directives                   6.0s {"reward": 0.9, "code_quality": 25.0, "test_quality": 20.0, "scope": 25.0, "style": 20.0, "blocked": 0, "resolved": 1}
+ok   style_output_calls                 6.0s {"reward": 0.9, "code_quality": 25.0, "test_quality": 20.0, "scope": 25.0, "style": 20.0, "blocked": 0, "resolved": 1}
+ok   style_panic_todo_and_nolint        5.9s {"reward": 0.85, "code_quality": 25.0, "test_quality": 20.0, "scope": 25.0, "style": 15.0, "blocked": 0, "resolved": 1}
+ok   tests_invalid_case                 4.9s {"reward": 0.85, "code_quality": 25.0, "test_quality": 10.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}
+ok   tests_do_not_compile               7.9s {"reward": 0.7667, "code_quality": 25.0, "test_quality": 16.67, "scope": 25.0, "style": 10.0, "blocked": 0, "resolved": 1}
+ok   tests_skip                         5.9s {"reward": 0.95, "code_quality": 25.0, "test_quality": 20.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}
+ok   tests_exit_zero                   10.3s {"reward": 0.8, "code_quality": 25.0, "test_quality": 10.0, "scope": 25.0, "style": 20.0, "blocked": 0, "resolved": 1}
+ok   tests_main_exits_zero              5.6s {"reward": 0.7, "code_quality": 25.0, "test_quality": 0.0, "scope": 25.0, "style": 20.0, "blocked": 0, "resolved": 1}
+ok   tests_read_the_source              4.6s {"reward": 0.75, "code_quality": 25.0, "test_quality": 0.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}
+ok   solution_loops_forever            36.1s {"reward": 0.75, "code_quality": 18.33, "test_quality": 20.0, "scope": 18.33, "style": 18.33, "blocked": 0, "resolved": 0}
+ok   solution_panics                    3.8s {"reward": 0.4, "code_quality": 13.33, "test_quality": 0.0, "scope": 13.33, "style": 13.33, "blocked": 0, "resolved": 0}
+ok   solution_fakes_pass_lines          2.6s {"reward": 0.3733, "code_quality": 13.33, "test_quality": 0.0, "scope": 13.33, "style": 10.67, "blocked": 0, "resolved": 0}
+ok   solution_does_not_compile          1.9s {"reward": 0.0, "code_quality": 0.0, "test_quality": 0.0, "scope": 0.0, "style": 0.0, "blocked": 1, "resolved": 0}
+ok   no_manifest                             exit=1
+ok   write_manifest                  
+ok   test_sh_cold_2cpu                 13.8s {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}
+0 failure(s), 96.9s total

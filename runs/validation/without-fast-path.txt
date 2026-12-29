@@ -1,0 +1,38 @@
+# Hidden tests against the reference solution with the direct algorithm switched off
+# (the dispatch to findAlike removed from find in search.go, only the search is left).
+# Run with _work/hidden.sh, --cpus 2. 2026-12-28 06:24
+
+## TestHidden01 to TestHidden14
+PASS TestHidden01SpreadCountsAndMinimum
+PASS TestHidden02SpreadEligibleNodes
+PASS TestHidden03SpreadAndPodPhases
+PASS TestHidden04SpreadWaitersAreReconsidered
+PASS TestHidden05GangAllOrNothing
+PASS TestHidden06GangJointRules
+PASS TestHidden07GangChoice
+PASS TestHidden08GangEviction
+PASS TestHidden09GangsAsVictims
+PASS TestHidden10Nominations
+PASS TestHidden11GangLifecycle
+PASS TestHidden12GangWaitersAreReconsidered
+PASS TestHidden13ExistingBehaviour
+PASS TestHidden14RandomCallsMatchTheModel
+
+## TestHidden15 (7 small and 14 large cases; a case has 20 seconds)
+FAIL TestHidden15Sizes
+14 size cases failed:
+- 40 alike members, two in each of 20 zones: no result within 20s
+- 39 of 40: one small zone caps the others: no result within 20s
+- 40 alike members judged with and without nominated pods: no result within 20s
+- 20 of 39 members beside nominated pods: no result within 20s
+- 20 members evict one pod of four in every zone: no result within 20s
+- 33 of 40 with fewer domains than MinDomains: no result within 20s
+- running members counted, one short and then all: no result within 20s
+- hosts in zones: one small zone allows 19, not 20: no result within 20s
+- zones in regions with different selectors: 38 of 40: no result within 20s
+- hosts in zones beside nominated pods: no result within 20s
+- hosts in zones: evict 30 of 80: no result within 20s
+- hosts in zones: hopeless without all 77 candidates: no result within 20s
+- MinDomains on zones, another selector on hosts: 29 of 40: no result within 20s
+- two gangs lose ten surplus members each: no result within 20s
+All 14 large cases exceed the limit, the 7 small ones pass. The random large instances are skipped once a case has failed.

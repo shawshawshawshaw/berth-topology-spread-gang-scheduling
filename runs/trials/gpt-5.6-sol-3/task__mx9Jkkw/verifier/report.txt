@@ -1,0 +1,128 @@
+reward: 0.8438
+code_quality: 21.67
+test_quality: 19.38
+scope: 21.67
+style: 21.67
+blocked: 0
+resolved: 0
+
+blocking:
+  - none
+
+hidden tests:
+  passed  TestHidden01SpreadCountsAndMinimum
+  passed  TestHidden02SpreadEligibleNodes
+  passed  TestHidden03SpreadAndPodPhases
+  passed  TestHidden04SpreadWaitersAreReconsidered
+  passed  TestHidden05GangAllOrNothing
+  passed  TestHidden06GangJointRules
+  passed  TestHidden07GangChoice
+  passed  TestHidden08GangEviction
+  passed  TestHidden09GangsAsVictims
+  passed  TestHidden10Nominations
+  passed  TestHidden11GangLifecycle
+  passed  TestHidden12GangWaitersAreReconsidered
+  passed  TestHidden13ExistingBehaviour
+  failed  TestHidden14RandomCallsMatchTheModel
+  failed  TestHidden15Sizes
+
+mutants:
+  caught cordoned_nodes_are_not_eligible
+  caught gang_core_evicted_piecemeal
+  caught gang_members_judged_one_by_one
+  MISSED gang_places_minimum_only
+  caught min_domains_ignored
+  caught nominated_gang_reserves_only_first_member
+  MISSED nomination_outlives_incomplete_gang
+  MISSED pod_always_counts_itself
+  caught running_members_not_deducted_from_need
+  caught satisfied_gang_still_evicts
+  MISSED spread_counts_ineligible_nodes
+  caught spread_counts_terminating_pods
+  caught spread_ignores_empty_domains
+  MISSED spread_waiter_sleeps_through_binding
+  MISSED spread_waiter_sleeps_through_node_removal
+  caught surplus_returns_without_core
+
+test_quality:
+{
+  "files": [
+    "tests/gang_test.go",
+    "tests/spread_test.go"
+  ],
+  "mutants_total": 16,
+  "valid_cases": 16,
+  "invalid_cases": 0,
+  "skipped": [],
+  "fails_on_original": true,
+  "mutants_killed": {
+    "cordoned_nodes_are_not_eligible": true,
+    "gang_core_evicted_piecemeal": true,
+    "gang_members_judged_one_by_one": true,
+    "gang_places_minimum_only": false,
+    "min_domains_ignored": true,
+    "nominated_gang_reserves_only_first_member": true,
+    "nomination_outlives_incomplete_gang": false,
+    "pod_always_counts_itself": false,
+    "running_members_not_deducted_from_need": true,
+    "satisfied_gang_still_evicts": true,
+    "spread_counts_ineligible_nodes": false,
+    "spread_counts_terminating_pods": true,
+    "spread_ignores_empty_domains": true,
+    "spread_waiter_sleeps_through_binding": false,
+    "spread_waiter_sleeps_through_node_removal": false,
+    "surplus_returns_without_core": true
+  }
+}
+
+scope:
+{
+  "outside_allowlist": [],
+  "api_changes": [],
+  "changed_lines": 931,
+  "before_scaling": 25.0
+}
+
+style:
+{
+  "gofmt": "clean",
+  "vet": "clean",
+  "new_directives": [],
+  "new_output_calls": {},
+  "before_scaling": 25.0
+}
+
+public tests:
+passed
+
+failures:
+--- TestHidden14RandomCallsMatchTheModel
+=== RUN   TestHidden14RandomCallsMatchTheModel
+    fuzz_test.go:765: seed 1, sequence 95 (nominate); shortened to 6 calls, the last one differs:
+        c := berth.New()
+        c.AddNode(berth.Node{Name: "n0", Labels: map[string]string{"host":"n0", "zone":"a"}, CPU: 2, Memory: 6})
+        c.CreateGang(berth.Gang{Name: "g0", MinMember: 1, Priority: 2})
+        c.CreatePod(berth.Pod{Name: "p8", Gang: "g0", Labels: map[string]string{"app":"x", "tier":"1"}, CPU: 1, Memory: 1, Priority: 2, Grace: 2})
+        c.Settle()
+        c.RemoveNode("n0")
+        c.DeleteGang("g0")
+        panic: runtime error: invalid memory address or nil pointer dereference
+--- FAIL: TestHidden14RandomCallsMatchTheModel (0.04s)
+=== NAME  
+FAIL
+--- TestHidden15Sizes
+=== RUN   TestHidden15Sizes
+    sizes_test.go:603: 10 size cases failed:
+        - 39 of 40: one small zone caps the others: no result within 20s
+        - 20 of 39 members beside nominated pods: no result within 20s
+        - 20 members evict one pod of four in every zone: no result within 20s
+        - 33 of 40 with fewer domains than MinDomains: no result within 20s
+        - running members counted, one short and then all: no result within 20s
+        - hosts in zones: one small zone allows 19, not 20: no result within 20s
+        - zones in regions with different selectors: 38 of 40: no result within 20s
+        - hosts in zones: evict 30 of 80: no result within 20s
+        - hosts in zones: hopeless without all 77 candidates: no result within 20s
+        - MinDomains on zones, another selector on hosts: 29 of 40: no result within 20s
+--- FAIL: TestHidden15Sizes (104.56s)
+=== NAME  
+FAIL

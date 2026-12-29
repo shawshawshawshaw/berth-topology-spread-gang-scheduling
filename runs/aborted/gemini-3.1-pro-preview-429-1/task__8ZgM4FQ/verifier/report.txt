@@ -1,0 +1,290 @@
+reward: 0.0
+code_quality: 0.0
+test_quality: 0.0
+scope: 0.0
+style: 0.0
+blocked: 0
+resolved: 0
+
+blocking:
+  - none
+
+hidden tests:
+  failed  TestHidden01SpreadCountsAndMinimum
+  failed  TestHidden02SpreadEligibleNodes
+  failed  TestHidden03SpreadAndPodPhases
+  failed  TestHidden04SpreadWaitersAreReconsidered
+  failed  TestHidden05GangAllOrNothing
+  failed  TestHidden06GangJointRules
+  failed  TestHidden07GangChoice
+  failed  TestHidden08GangEviction
+  failed  TestHidden09GangsAsVictims
+  failed  TestHidden10Nominations
+  failed  TestHidden11GangLifecycle
+  failed  TestHidden12GangWaitersAreReconsidered
+  failed  TestHidden13ExistingBehaviour
+  failed  TestHidden14RandomCallsMatchTheModel
+  failed  TestHidden15Sizes
+
+test_quality:
+{
+  "files": [],
+  "mutants_total": 16,
+  "reason": "no new tests/*_test.go in package tests"
+}
+
+scope:
+{
+  "reason": "no non-test .go file changed",
+  "before_scaling": 0.0
+}
+
+style:
+{
+  "reason": "no non-test .go file changed",
+  "before_scaling": 0.0
+}
+
+public tests:
+passed
+
+failures:
+--- TestHidden01SpreadCountsAndMinimum
+=== RUN   TestHidden01SpreadCountsAndMinimum
+    hidden_test.go:261: 12 of 12 cases failed:
+        - skew one alternates: after call 3: error berth: not supported, want <nil>
+        - skew two: after call 3: error berth: not supported, want <nil>
+        - empty domain counts zero: after call 3: error berth: not supported, want <nil>
+        - fewer domains than MinDomains: after call 3: error berth: not supported, want <nil>
+        - node without the key is not eligible: after call 3: error berth: not supported, want <nil>
+        - node without the key is no domain: after call 4: error berth: not supported, want <nil>
+        - selector not matching the pod itself: after call 4: error berth: not supported, want <nil>
+        - empty selector counts every pod: after call 4: error berth: not supported, want <nil>
+        - two constraints together: after call 6: error berth: not supported, want <nil>
+        - two constraints without a common node: after call 5: error berth: not supported, want <nil>
+        - counts are per domain: after call 6: error berth: not supported, want <nil>
+        - empty label value is a domain: after call 3: error berth: not supported, want <nil>
+--- FAIL: TestHidden01SpreadCountsAndMinimum (0.00s)
+=== NAME  
+FAIL
+--- TestHidden02SpreadEligibleNodes
+=== RUN   TestHidden02SpreadEligibleNodes
+    hidden_test.go:363: 9 of 9 cases failed:
+        - node selector limits the domains: after call 4: error berth: not supported, want <nil>
+        - pods on ineligible nodes are not counted: after call 6: error berth: not supported, want <nil>
+        - tainted node is still a domain: after call 3: error berth: not supported, want <nil>
+        - pods on a tainted node count: after call 5: error berth: not supported, want <nil>
+        - eligibility is per pod: after call 4: error berth: not supported, want <nil>
+        - MinDomains counts eligible domains only: after call 4: error berth: not supported, want <nil>
+        - no eligible node: after call 3: error berth: not supported, want <nil>
+        - all pairs of the node selector: after call 3: error berth: not supported, want <nil>
+        - pods on a cordoned node count: after call 7: error berth: not supported, want <nil>
+--- FAIL: TestHidden02SpreadEligibleNodes (0.00s)
+=== NAME  
+FAIL
+--- TestHidden03SpreadAndPodPhases
+=== RUN   TestHidden03SpreadAndPodPhases
+    hidden_test.go:445: 7 of 7 cases failed:
+        - terminating pods are not counted: after call 8: error berth: not supported, want <nil>
+        - terminating pod does not raise the minimum: after call 6: error berth: not supported, want <nil>
+        - terminating pod keeps its resources: after call 6: error berth: not supported, want <nil>
+        - victim stops counting at once: after call 7: error berth: not supported, want <nil>
+        - both judgements with a nominated pod: after call 7: error berth: not supported, want <nil>
+        - nominated pod counts in its domain: after call 7: error berth: not supported, want <nil>
+        - members of a deleted gang are not counted: after call 3: error berth: not supported, want <nil>
+--- FAIL: TestHidden03SpreadAndPodPhases (0.00s)
+=== NAME  
+FAIL
+--- TestHidden04SpreadWaitersAreReconsidered
+=== RUN   TestHidden04SpreadWaitersAreReconsidered
+    hidden_test.go:549: 11 of 11 cases failed:
+        - a matching pod is bound in the other domain: after call 3: error berth: not supported, want <nil>
+        - a pod of the same domain starts terminating: after call 3: error berth: not supported, want <nil>
+        - the node of the empty domain is removed: after call 3: error berth: not supported, want <nil>
+        - a node with a matching pod is removed: after call 4: error berth: not supported, want <nil>
+        - the empty domain is uncordoned: after call 3: error berth: not supported, want <nil>
+        - a node loses its topology label: after call 3: error berth: not supported, want <nil>
+        - a new node in the empty domain: after call 3: error berth: not supported, want <nil>
+        - a new domain satisfies MinDomains: after call 3: error berth: not supported, want <nil>
+        - an unusable third domain does not help yet: after call 3: error berth: not supported, want <nil>
+        - a node stops matching the node selector: after call 3: error berth: not supported, want <nil>
+        - a terminating pod leaves room in the empty domain: after call 4: error berth: not supported, want <nil>
+--- FAIL: TestHidden04SpreadWaitersAreReconsidered (0.00s)
+=== NAME  
+FAIL
+--- TestHidden05GangAllOrNothing
+=== RUN   TestHidden05GangAllOrNothing
+    hidden_test.go:635: 11 of 11 cases failed:
+        - nothing when the need cannot be met: after call 3: error berth: not supported, want <nil>
+        - incomplete gang waits for members: after call 2: error berth: not supported, want <nil>
+        - incomplete gang holds no one back: after call 2: error berth: not supported, want <nil>
+        - gang that does not fit holds no one back: after call 2: error berth: not supported, want <nil>
+        - queue place is the creation of the gang: after call 2: error berth: not supported, want <nil>
+        - priority before age: after call 3: error berth: not supported, want <nil>
+        - late members keep the turn of the gang: after call 2: error berth: not supported, want <nil>
+        - one more member for a running gang: after call 2: error berth: not supported, want <nil>
+        - gang that lost members is incomplete again: after call 2: error berth: not supported, want <nil>
+        - a refill below the need places nothing: after call 2: error berth: not supported, want <nil>
+        - terminating member is no member: after call 2: error berth: not supported, want <nil>
+--- FAIL: TestHidden05GangAllOrNothing (0.00s)
+=== NAME  
+FAIL
+--- TestHidden06GangJointRules
+=== RUN   TestHidden06GangJointRules
+    hidden_test.go:747: 12 of 12 cases failed:
+        - mutual affinity: after call 2: error berth: not supported, want <nil>
+        - affinity to a later member: after call 3: error berth: not supported, want <nil>
+        - self affinity needs one domain: after call 3: error berth: not supported, want <nil>
+        - self affinity allows two domains with company: after call 3: error berth: not supported, want <nil>
+        - members keep each other company: after call 5: error berth: not supported, want <nil>
+        - anti-affinity needs the first member to yield: after call 3: error berth: not supported, want <nil>
+        - first fit fails but an assignment exists: after call 3: error berth: not supported, want <nil>
+        - spread on the final state: after call 3: error berth: not supported, want <nil>
+        - a small domain limits the large one: after call 3: error berth: not supported, want <nil>
+        - spread of one member only: after call 3: error berth: not supported, want <nil>
+        - anti-affinity of a running pod: after call 5: error berth: not supported, want <nil>
+        - a member that can never be placed is left out: after call 2: error berth: not supported, want <nil>
+--- FAIL: TestHidden06GangJointRules (0.00s)
+=== NAME  
+FAIL
+--- TestHidden07GangChoice
+=== RUN   TestHidden07GangChoice
+    hidden_test.go:860: 11 of 11 cases failed:
+        - more members beat an older member: after call 2: error berth: not supported, want <nil>
+        - first member takes the best node: after call 4: error berth: not supported, want <nil>
+        - ranks are not recomputed: after call 3: error berth: not supported, want <nil>
+        - rank by free CPU: after call 4: error berth: not supported, want <nil>
+        - extra members fill the room: after call 3: error berth: not supported, want <nil>
+        - a middle member is left out: after call 2: error berth: not supported, want <nil>
+        - older member is preferred among equals: after call 2: error berth: not supported, want <nil>
+        - member order is creation order: after call 2: error berth: not supported, want <nil>
+        - a member made again goes last: after call 1: error berth: not supported, want <nil>
+        - rest of a running gang as room appears: after call 2: error berth: not supported, want <nil>
+        - ties by name and memory ignored: after call 3: error berth: not supported, want <nil>
+--- FAIL: TestHidden07GangChoice (0.00s)
+=== NAME  
+FAIL
+--- TestHidden08GangEviction
+=== RUN   TestHidden08GangEviction
+    hidden_test.go:972: 12 of 12 cases failed:
+        - evicts only what is needed: after call 6: error berth: not supported, want <nil>
+        - waits under its nomination: after call 6: error berth: not supported, want <nil>
+        - one victim gone is not enough: after call 6: error berth: not supported, want <nil>
+        - higher priority is spared: after call 5: error berth: not supported, want <nil>
+        - hopeless gang evicts nothing: after call 5: error berth: not supported, want <nil>
+        - a running gang does not evict: after call 2: error berth: not supported, want <nil>
+        - a gang short of members evicts for the need: after call 2: error berth: not supported, want <nil>
+        - nomination takes as many members as fit: after call 4: error berth: not supported, want <nil>
+        - nomination ranks without the victims: after call 6: error berth: not supported, want <nil>
+        - only one of two blockers goes: after call 6: error berth: not supported, want <nil>
+        - one member per node needs both victims: after call 6: error berth: not supported, want <nil>
+        - affinity target among the candidates: after call 5: error berth: not supported, want <nil>
+--- FAIL: TestHidden08GangEviction (0.00s)
+=== NAME  
+FAIL
+--- TestHidden09GangsAsVictims
+=== RUN   TestHidden09GangsAsVictims
+    hidden_test.go:1110: 13 of 13 cases failed:
+        - youngest surplus goes first: after call 2: error berth: not supported, want <nil>
+        - two surplus members: after call 2: error berth: not supported, want <nil>
+        - core out takes the surplus along: after call 2: error berth: not supported, want <nil>
+        - core is by creation: after call 2: error berth: not supported, want <nil>
+        - fewer than MinMember are all core: after call 2: error berth: not supported, want <nil>
+        - next oldest moves into the core: after call 2: error berth: not supported, want <nil>
+        - older single pod is spared before a core: after call 3: error berth: not supported, want <nil>
+        - surplus is ordered by its own age: after call 2: error berth: not supported, want <nil>
+        - priority before age among blocks: after call 2: error berth: not supported, want <nil>
+        - gang without its core is incomplete: after call 2: error berth: not supported, want <nil>
+        - age of a block is that of its oldest pod: after call 2: error berth: not supported, want <nil>
+        - evicted members leave the gang at once: after call 2: error berth: not supported, want <nil>
+        - a gang takes the surplus of another: after call 2: error berth: not supported, want <nil>
+--- FAIL: TestHidden09GangsAsVictims (0.00s)
+=== NAME  
+FAIL
+--- TestHidden10Nominations
+=== RUN   TestHidden10Nominations
+    hidden_test.go:1251: 6 of 23 cases failed:
+        - all members reserve their room: after call 6: error berth: not supported, want <nil>
+        - ends when a running member is lost: after call 2: error berth: not supported, want <nil>
+        - an incomplete gang loses it: after call 4: error berth: not supported, want <nil>
+        - deleting one member ends it for all: after call 4: error berth: not supported, want <nil>
+        - placing part of it ends it for all: after call 4: error berth: not supported, want <nil>
+        - a new member is not nominated: after call 4: error berth: not supported, want <nil>
+--- FAIL: TestHidden10Nominations (0.00s)
+=== NAME  
+FAIL
+--- TestHidden11GangLifecycle
+=== RUN   TestHidden11GangLifecycle
+    hidden_test.go:1496: 11 of 11 cases failed:
+        - CreateGang errors: after call 1: error berth: not supported, want berth: invalid argument
+        - DeleteGang errors: after call 1: error berth: not supported, want berth: invalid argument
+        - CreatePod errors around gangs: after call 2: error berth: not supported, want <nil>
+        - DeleteGang ends the members: after call 2: error berth: not supported, want <nil>
+        - a gang made again starts empty: after call 2: error berth: not supported, want <nil>
+        - deleting a terminating member: after call 2: error berth: not supported, want <nil>
+        - a gang made again queues anew: after call 1: error berth: not supported, want <nil>
+        - separate name spaces: after call 2: error berth: not supported, want <nil>
+        - counts follow the members: after call 2: error berth: not supported, want <nil>
+        - deleting a nominated gang frees the room: after call 4: error berth: not supported, want <nil>
+        - order of the queries: after call 4: error berth: not supported, want <nil>
+--- FAIL: TestHidden11GangLifecycle (0.00s)
+=== NAME  
+FAIL
+--- TestHidden12GangWaitersAreReconsidered
+=== RUN   TestHidden12GangWaitersAreReconsidered
+    hidden_test.go:1658: 13 of 13 cases failed:
+        - a node is added: after call 2: error berth: not supported, want <nil>
+        - a node is uncordoned: after call 2: error berth: not supported, want <nil>
+        - a node gets the label: after call 2: error berth: not supported, want <nil>
+        - a pod is deleted: after call 4: error berth: not supported, want <nil>
+        - a terminating pod is gone: after call 4: error berth: not supported, want <nil>
+        - the affinity target gets bound: after call 2: error berth: not supported, want <nil>
+        - the anti-affinity target disappears: after call 4: error berth: not supported, want <nil>
+        - a spread count drops: after call 5: error berth: not supported, want <nil>
+        - an empty domain disappears: after call 3: error berth: not supported, want <nil>
+        - a member is replaced by a smaller one: after call 2: error berth: not supported, want <nil>
+        - the nomination ahead ends: after call 6: error berth: not supported, want <nil>
+        - another unit evicts the blocker: after call 4: error berth: not supported, want <nil>
+        - a later gang provides the affinity: after call 2: error berth: not supported, want <nil>
+--- FAIL: TestHidden12GangWaitersAreReconsidered (0.00s)
+=== NAME  
+FAIL
+--- TestHidden13ExistingBehaviour
+=== RUN   TestHidden13ExistingBehaviour
+    hidden_test.go:1780: 2 of 14 cases failed:
+        - invalid pods: after call 10: error berth: not supported, want <nil>
+        - copies of pods: after call 12: error berth: not supported, want <nil>
+--- FAIL: TestHidden13ExistingBehaviour (0.00s)
+=== NAME  
+FAIL
+--- TestHidden14RandomCallsMatchTheModel
+=== RUN   TestHidden14RandomCallsMatchTheModel
+    fuzz_test.go:765: seed 1, sequence 0 (spread); shortened to 1 calls, the last one differs:
+        c := berth.New()
+        c.CreateGang(berth.Gang{Name: "g0", MinMember: 2, Priority: 1})
+        error: expected <nil>, got berth: not supported
+--- FAIL: TestHidden14RandomCallsMatchTheModel (0.00s)
+=== NAME  
+FAIL
+--- TestHidden15Sizes
+inity leaves seven nodes: after call 31: error berth: not supported, want <nil>
+        - 8 alike members evict 8 of 20 pods: after call 30: error berth: not supported, want <nil>
+        - 5 different members evict among 20 pods on 6 nodes: after call 28: error berth: not supported, want <nil>
+        - 5 different members, four zones only: after call 28: error berth: not supported, want <nil>
+        - 40 alike members, two in each of 20 zones: after call 41: error berth: not supported, want <nil>
+        - 39 of 40: one small zone caps the others: after call 21: error berth: not supported, want <nil>
+        - 40 alike members judged with and without nominated pods: after call 93: error berth: not supported, want <nil>
+        - 20 of 39 members beside nominated pods: after call 93: error berth: not supported, want <nil>
+        - 20 members evict one pod of four in every zone: after call 122: error berth: not supported, want <nil>
+        - 33 of 40 with fewer domains than MinDomains: after call 49: error berth: not supported, want <nil>
+        - running members counted, one short and then all: after call 41: error berth: not supported, want <nil>
+        - hosts in zones: one small zone allows 19, not 20: after call 38: error berth: not supported, want <nil>
+        - zones in regions with different selectors: 38 of 40: after call 46: error berth: not supported, want <nil>
+        - hosts in zones beside nominated pods: after call 93: error berth: not supported, want <nil>
+        - hosts in zones: evict 30 of 80: after call 122: error berth: not supported, want <nil>
+        - hosts in zones: hopeless without all 77 candidates: after call 122: error berth: not supported, want <nil>
+        - MinDomains on zones, another selector on hosts: 29 of 40: after call 62: error berth: not supported, want <nil>
+        - two gangs lose ten surplus members each: after call 41: error berth: not supported, want <nil>
+--- FAIL: TestHidden15Sizes (0.02s)
+=== NAME  
+FAIL
